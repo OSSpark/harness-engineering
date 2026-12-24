@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.bricklab/
+*.log
+.env*
+!.env.example
+*.local
+.npmrc
+*.pem
+*.key
+.vscode/
+.idea/
