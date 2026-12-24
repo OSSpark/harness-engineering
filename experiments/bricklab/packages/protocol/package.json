@@ -1,0 +1,5 @@
+{
+  "name": "@bricklab/protocol",
+  "private": true,
+  "type": "module"
+}

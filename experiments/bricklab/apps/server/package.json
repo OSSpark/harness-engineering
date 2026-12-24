@@ -1,0 +1,5 @@
+{
+  "name": "@bricklab/server",
+  "private": true,
+  "type": "module"
+}

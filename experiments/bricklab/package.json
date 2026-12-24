@@ -1,0 +1,30 @@
+{
+  "name": "bricklab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo:castle": "node --import tsx scenarios/castle-demo.mjs",
+    "dev": "tsx apps/server/main.ts",
+    "brick": "node --import tsx packages/cli/main.ts",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build apps/web"
+  },
+  "dependencies": {
+    "three": "^0.180.0",
+    "vue": "^3.5.0",
+    "zod": "^4.1.0",
+    "playwright": "^1.56.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-vue": "^6",
+    "vite": "^7",
+    "vitest": "^3.2.4",
+    "typescript": "~5.9.3",
+    "vue-tsc": "^3",
+    "tsx": "^4",
+    "prettier": "^3"
+  }
+}

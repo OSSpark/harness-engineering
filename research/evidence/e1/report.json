@@ -1,0 +1,96 @@
+{
+  "run": "run-Sbv4FK",
+  "dir": ".bricklab/runs/run-Sbv4FK",
+  "seq": 12,
+  "count": 154,
+  "check": {
+    "task": "castle",
+    "version": 1,
+    "ok": true,
+    "errors": [],
+    "issues": [],
+    "visual": "pending"
+  },
+  "complete": true,
+  "replaced": false,
+  "ok": true,
+  "screenshot": true,
+  "mode": "manual",
+  "started": "2026-12-23T07:35:05.160Z",
+  "ended": "2026-12-23T07:35:08.423Z",
+  "durationMs": 3263,
+  "worldRequests": 10,
+  "operations": [
+    {
+      "seq": 2,
+      "time": "2026-12-23T07:35:05.459Z",
+      "op": "inspect",
+      "ok": true,
+      "detail": "0 bricks"
+    },
+    {
+      "seq": 3,
+      "time": "2026-12-23T07:35:05.756Z",
+      "op": "catalog",
+      "ok": true,
+      "detail": "0 bricks"
+    },
+    {
+      "seq": 4,
+      "time": "2026-12-23T07:35:06.065Z",
+      "op": "batch",
+      "ok": true,
+      "detail": "48 edits"
+    },
+    {
+      "seq": 5,
+      "time": "2026-12-23T07:35:06.363Z",
+      "op": "batch",
+      "ok": true,
+      "detail": "60 edits"
+    },
+    {
+      "seq": 6,
+      "time": "2026-12-23T07:35:06.656Z",
+      "op": "batch",
+      "ok": false,
+      "detail": "{\"id\":\"b_14_3_15\",\"at\":[14,3,15],\"code\":\"UNSUPPORTED\",\"reason\":\"至少一格正下方需要支撑\"}"
+    },
+    {
+      "seq": 7,
+      "time": "2026-12-23T07:35:06.950Z",
+      "op": "inspect",
+      "ok": true,
+      "detail": "108 bricks"
+    },
+    {
+      "seq": 8,
+      "time": "2026-12-23T07:35:07.247Z",
+      "op": "batch",
+      "ok": true,
+      "detail": "26 edits"
+    },
+    {
+      "seq": 9,
+      "time": "2026-12-23T07:35:07.540Z",
+      "op": "batch",
+      "ok": true,
+      "detail": "20 edits"
+    },
+    {
+      "seq": 10,
+      "time": "2026-12-23T07:35:07.828Z",
+      "op": "validate",
+      "ok": true,
+      "detail": "154 bricks"
+    },
+    {
+      "seq": 11,
+      "time": "2026-12-23T07:35:08.119Z",
+      "op": "inspect",
+      "ok": true,
+      "detail": "154 bricks"
+    }
+  ],
+  "reviewFile": "review.md"
+}

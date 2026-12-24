@@ -1,0 +1,13 @@
+[
+  { "id": "left", "type": "1x2", "color": "blue", "x": 13, "y": 0, "z": 16 },
+  { "id": "right", "type": "1x2", "color": "blue", "x": 16, "y": 0, "z": 16 },
+  {
+    "id": "beam",
+    "type": "2x4",
+    "rotation": 90,
+    "color": "red",
+    "x": 13,
+    "y": 2,
+    "z": 16
+  }
+]
