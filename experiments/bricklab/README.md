@@ -1,6 +1,6 @@
 # BrickLab
 
-用同一个三维世界研究 Agent 的观察、执行与修复。第一阶段使用本机 CLI 接入 Codex。DeepSeek 和 MCP 均未接入。
+用同一个三维世界研究 Agent 的观察、执行与修复。第一阶段使用本机 CLI 接入 Codex。第二阶段在 [Studio](http://127.0.0.1:5173/studio) 内接入本机 Codex App Server，见[换机与演示指南](../../demos/bricklab-studio.md)。两个入口使用独立场景，以下 CLI 命令仅面向阶段一。DeepSeek 和 MCP 均未接入。
 
 ## 从零启动
 

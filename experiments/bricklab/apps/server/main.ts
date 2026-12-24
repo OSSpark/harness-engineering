@@ -1,6 +1,7 @@
 import { createServer } from "vite";
 import { mkdirSync, mkdtempSync } from "node:fs";
 import { createWorld } from "./scene";
+import { studioRoutes } from "./studio/http";
 mkdirSync(".bricklab", { recursive: true });
 const demo = process.env.BRICKLAB_DEMO === "1";
 const directory = demo ? mkdtempSync(".bricklab/demo-") : ".bricklab";
@@ -20,6 +21,7 @@ export const server = await createServer({
     {
       name: "world",
       configureServer(vite) {
+        if (!demo) studioRoutes(vite, port);
         vite.middlewares.use(async (req, res, next) => {
           if (req.url === "/events") return world.subscribe(res);
           if (req.url !== "/api") return next();
