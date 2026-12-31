@@ -1,0 +1,59 @@
+/* Beyond the Model — Design Tokens
+ * Palette: Graphite Dark × Warm Engineering White
+ * Semantic accents always pair color with shape + text labels.
+ */
+:root {
+  /* Fonts: strict offline local system stacks (no CDN) */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Menlo", "Monaco", "Consolas", ui-monospace, monospace;
+
+  /* Dark theme (graphite) */
+  --bg-dark: #0E1319;
+  --bg-dark-elev: #141B24;
+  --surface-dark: #18212C;
+  --border-dark: rgba(148, 163, 184, 0.22);
+  --border-dark-strong: rgba(226, 232, 240, 0.35);
+  --ink-dark: #F1F5F9;
+  --muted-dark: #9EB0C6;
+
+  /* Light theme (warm engineering draft paper) */
+  --bg-light: #F6F4EF;
+  --bg-light-elev: #ECE9E0;
+  --surface-light: #FFFFFF;
+  --border-light: rgba(19, 27, 36, 0.14);
+  --border-light-strong: rgba(19, 27, 36, 0.28);
+  --ink-light: #131B24;
+  --muted-light: #4A5B6E;
+
+  /* Semantic accents */
+  --cyan-dark: #22D3EE;
+  --cyan-dark-bg: rgba(34, 211, 238, 0.12);
+  --cyan-light: #0E7490;
+  --cyan-light-bg: rgba(14, 116, 144, 0.10);
+
+  --amber-dark: #F59E0B;
+  --amber-dark-bg: rgba(245, 158, 11, 0.14);
+  --amber-light: #B45309;
+  --amber-light-bg: rgba(180, 83, 9, 0.10);
+
+  --green-dark: #10B981;
+  --green-dark-bg: rgba(16, 185, 129, 0.14);
+  --green-light: #047857;
+  --green-light-bg: rgba(4, 120, 87, 0.10);
+
+  --pink: #F43F5E;
+  --pink-bg: rgba(244, 63, 94, 0.14);
+
+  /* Code surface */
+  --code-bg: #0A0E14;
+  --code-border: rgba(148, 163, 184, 0.22);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

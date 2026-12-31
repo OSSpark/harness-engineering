@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beyond the Model — 模型之外：从一块积木开始，探索 Harness Engineering</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/deck.css" />
+</head>
+<body>
+<div id="viewport">
+  <main id="stage" aria-live="polite">
+
+    <!-- ==================== 01 · 封面 ==================== -->
+    <section class="slide dark active" data-slide="1">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>产品研发部 · 内部技术分享</span></div>
+        <div class="badges"><span class="badge badge-cyan">25–30 分钟</span><span class="badge">离线完整版</span></div>
+      </div>
+      <div class="body grid-2-wide-left" style="align-items:center;gap:56px;">
+        <div style="display:flex;flex-direction:column;gap:26px;">
+          <div style="font-family:var(--font-mono);font-size:24px;letter-spacing:0.12em;color:var(--cyan);font-weight:700;">BEYOND THE MODEL</div>
+          <h1 class="slide-title hero" style="margin:0;">模型之外：<br>从一块积木开始，<br>探索 Harness Engineering</h1>
+          <p class="lead">同一座 1,122 件现代别墅，三次改变工程边界：<br><strong>Extend</strong> · <strong>Embed</strong> · <strong>Customize</strong></p>
+          <div class="btn-row" style="margin-top:12px;">
+            <span class="badge badge-cyan">→ / Space 推进</span>
+            <span class="badge">O 总览</span>
+            <span class="badge">N 讲者备注</span>
+            <span class="badge">A 技术附录</span>
+            <span class="badge">F 全屏</span>
+          </div>
+        </div>
+        <div class="media-frame" style="height:680px;background:#E9EDF4;">
+          <img src="assets/sun-villa.png" alt="BrickLab 实测生成的 1,122 件现代别墅" />
+          <div class="media-cap ok">项目实测 · 1,122 件现代别墅（32³ 网格）</div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">BrickLab 实验仓库 · 基于 2026-12 实测与源码核查（含 Codex CLI 0.144.4 / DeepSeek Harness 0.3.0-rc.4）</span>
+        <span class="foot-num">01 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 02 · 冷开场 ==================== -->
+    <section class="slide dark" data-slide="2">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>A · 开场 · 真实事件</span></div>
+        <div class="badges"><span class="badge badge-cyan">官方资料</span><span class="badge">2026 年 12 月</span></div>
+      </div>
+      <h1 class="slide-title">5 页 AI 证明，陶哲轩花了近一小时拆解，写了 35 页解释</h1>
+      <div class="body" style="justify-content:center;gap:36px;">
+        <div class="grid-3" style="height:360px;">
+          <div class="stat-card" data-step="1">
+            <div class="stat-num" style="color:var(--cyan);">5 页</div>
+            <div class="stat-label">AI 生成的数学证明</div>
+            <div class="stat-desc">不变子空间问题否定解原文<br>（高密度压缩，不是研究 AI 的论文）</div>
+          </div>
+          <div class="stat-card" data-step="2">
+            <div class="stat-num" style="color:var(--amber);">≈1h</div>
+            <div class="stat-label">理解基本策略的耗时</div>
+            <div class="stat-desc">陶哲轩在个人频道录下阅读过程<br>（关键难点在核对思路与推导依据）</div>
+          </div>
+          <div class="stat-card" data-step="3">
+            <div class="stat-num" style="color:var(--green);">35 页</div>
+            <div class="stat-label">人类补充的动机解释</div>
+            <div class="stat-desc">2026-12-15 后记与 arXiv 说明<br>（补齐分叉选择、直觉与验证路径）</div>
+          </div>
+        </div>
+        <div class="panel panel-flat" style="flex-direction:row;align-items:center;justify-content:space-between;gap:32px;">
+          <div>
+            <p class="panel-text">当生成变快、密度变高，瓶颈从<strong>“能不能写出来”</strong>转移到<strong>“怎么验证与协作”</strong>。</p>
+            <p class="panel-sub" style="margin-top:8px;">原录像：Reading the negative answer to the invariant subspace problem（youtube.com/watch?v=uMrZxpr8gWE）</p>
+          </div>
+          <span class="badge badge-amber" style="flex-shrink:0;">仅引用公开标题与本人后记 · 未仿真录像界面</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">来源：terrytao.wordpress.com/2026/12/15/ · arXiv:2612.21477（访问日 2026-12-25）</span>
+        <span class="foot-num">02 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 03 · 数学工作台 ==================== -->
+    <section class="slide light" data-slide="3">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>A · 开场 · 专业工作台</span></div>
+        <div class="badges"><span class="badge badge-cyan">官方资料</span><span class="badge">Harness 分析视角</span></div>
+      </div>
+      <h1 class="slide-title">从单次问答到专业工作台：Open Math Model 与 Open Math OS</h1>
+      <div class="body grid-2" style="gap:40px;">
+        <div class="panel">
+          <div class="panel-title"><span>Open Math Model 倡议</span><span class="badge">组织与理念</span></div>
+          <p class="panel-text">由 SAIR 基金会推动，聚焦开放模型与数学社区共同控制研究工具、数据归属与溯源。</p>
+          <ul class="clean" style="margin-top:12px;">
+            <li><strong>不锁死单一模型</strong>：对接开放权重模型生态</li>
+            <li><strong>默认私有与可溯源</strong>：数据仅在明确授权后用于改进</li>
+            <li><strong>社区协作视角</strong>：让AI 提出路径，由数学家决定什么成立</li>
+          </ul>
+          <p class="panel-sub" style="margin-top:auto;">参考：SAIR 对 Terence Tao 与 Yu Deng 的访谈（youtube.com/watch?v=TjeCcDkuyao）</p>
+        </div>
+        <div class="panel panel-cyan">
+          <div class="panel-title"><span>Open Math OS 工作台</span><span class="badge badge-cyan">Harness 视角拆解</span></div>
+          <p class="panel-text">每个研究项目拥有一台<strong>独立云端工作环境</strong>，而不是一个更大的聊天输入框。</p>
+          <ul class="clean" style="margin-top:12px;">
+            <li><strong>工具栈就绪</strong>：预装 Lean 4、Mathlib、SageMath、LaTeX 等 100+ 专业工具</li>
+            <li><strong>共享团队会话</strong>：团队成员与 AI 共用提示、上下文和项目文件</li>
+            <li><strong>验证优先</strong>：候选证明交给 Lean 核对，而非靠文本自信判断</li>
+            <li><strong>并行探索</strong>：受限代理并发尝试不同思路并汇回同一工作区</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">来源：openmathmodel.org · SAIR Foundation（说明：以上为本次分享的 Harness 视角分析，非本项目实测）</span>
+        <span class="foot-num">03 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 04 · 动态示例 ==================== -->
+    <section class="slide dark" data-slide="4">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>A · 开场 · 官网产品示例</span></div>
+        <div class="badges"><span class="badge badge-amber">官网示例（非本项目实测）</span></div>
+      </div>
+      <h1 class="slide-title">同一道题，在工作台里依次变成脚本、形式化证明与论文修改</h1>
+      <div class="body" style="gap:18px;">
+        <div class="quote-bar">例题：求前 n 个奇数之和　1 + 3 + 5 + … + (2n − 1) = n²</div>
+        <div class="grid-3 flex-1" style="overflow:hidden;">
+          <div class="panel" data-step="1">
+            <div class="panel-title"><span>① Python 试算</span><span class="badge badge-cyan">SymPy 脚本</span></div>
+            <pre class="code sm"><span class="k">from</span> sympy <span class="k">import</span> symbols, summation
+k, n = symbols(<span class="s">"k n"</span>, integer=<span class="n">True</span>)
+summation(<span class="n">2</span>*k - <span class="n">1</span>, (k, <span class="n">1</span>, n))
+<span class="c"># 输出: n**2</span></pre>
+            <p class="panel-sub" style="margin-top:auto;">⚠ <strong>边界：</strong>有限样本或试算通过，不能替代一般性的数学证明。</p>
+          </div>
+          <div class="panel" data-step="2">
+            <div class="panel-title"><span>② Lean 4 形式化</span><span class="badge badge-green">Mathlib 验证</span></div>
+            <pre class="code sm" style="font-size:18px;line-height:1.5;padding:18px;"><span class="k">theorem</span> sum_odd (n : ℕ) :
+  ∑ i ∈ range n, (<span class="n">2</span>*i+<span class="n">1</span>) = n^<span class="n">2</span> :=
+  <span class="k">by induction</span> n <span class="k">with</span>
+  | zero =&gt; <span class="k">simp</span>
+  | succ k ih =&gt;
+    <span class="k">rw</span> [sum_range_succ, ih]; <span class="k">ring</span></pre>
+            <p class="panel-sub" style="margin-top:auto;">⚠ <strong>边界：</strong>Lean 只检查证明匹配命题；命题本身仍需人核对。</p>
+          </div>
+          <div class="panel" data-step="3">
+            <div class="panel-title"><span>③ LaTeX 论文写入</span><span class="badge badge-amber">共享项目文件</span></div>
+            <pre class="code sm"><span class="c">% 写入共享项目 .tex 文档</span>
+\begin{lemma}
+  For all $n \in \mathbb{N}$,
+  $\sum_{i=0}^{n-1}(2i+1) = n^2$.
+\end{lemma}
+<span class="c">% 附带可复查的 Lean 与脚本链接</span></pre>
+            <p class="panel-sub" style="margin-top:auto;">从一段对话，变成可追踪、可复查、多人协同的工程产物。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">来源：openmathmodel.org 官网示例 · 注意区分官网演示与后文 BrickLab 本项目实测</span>
+        <span class="foot-num">04 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 05 · 同构转场 ==================== -->
+    <section class="slide light" data-slide="5">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>A · 转场 · 同构映射</span></div>
+        <div class="badges"><span class="badge">概念映射</span></div>
+      </div>
+      <h1 class="slide-title">数学家的工作台，和软件研发环境是同构的</h1>
+      <div class="body" style="justify-content:center;gap:22px;">
+        <div class="grid-3" style="grid-template-columns:1fr 120px 1fr;gap:0;row-gap:22px;align-items:center;">
+          <div style="font-size:22px;font-weight:750;color:var(--muted);padding-left:20px;">数学专业工作台（Open Math OS）</div>
+          <div></div>
+          <div style="font-size:22px;font-weight:750;color:var(--cyan);padding-left:20px;">软件研发环境（我们的工程）</div>
+
+          <div class="panel" data-step="1" style="padding:22px 28px;"><div class="panel-text">论文与数学库（Mathlib / 文献）</div></div>
+          <div data-step="1" style="text-align:center;font-size:36px;color:var(--cyan);font-weight:800;">↔</div>
+          <div class="panel panel-cyan" data-step="1" style="padding:22px 28px;"><div class="panel-text"><strong>项目代码与组件库</strong>（规范 / AGENTS.md）</div></div>
+
+          <div class="panel" data-step="2" style="padding:22px 28px;"><div class="panel-text">计算工具（Python / SageMath）</div></div>
+          <div data-step="2" style="text-align:center;font-size:36px;color:var(--cyan);font-weight:800;">↔</div>
+          <div class="panel panel-cyan" data-step="2" style="padding:22px 28px;"><div class="panel-text"><strong>编辑器、终端与命令行工具</strong></div></div>
+
+          <div class="panel" data-step="3" style="padding:22px 28px;"><div class="panel-text">Lean 形式化检查</div></div>
+          <div data-step="3" style="text-align:center;font-size:36px;color:var(--green);font-weight:800;">↔</div>
+          <div class="panel panel-green" data-step="3" style="padding:22px 28px;"><div class="panel-text"><strong>编译、单测、截图与业务验收</strong></div></div>
+
+          <div class="panel" data-step="4" style="padding:22px 28px;"><div class="panel-text">LaTeX 论文修改与团队评审</div></div>
+          <div data-step="4" style="text-align:center;font-size:36px;color:var(--amber);font-weight:800;">↔</div>
+          <div class="panel panel-amber" data-step="4" style="padding:22px 28px;"><div class="panel-text"><strong>代码变更、PR 与 CI 交付门禁</strong></div></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">转场：下面用一次真实的编程任务与 BrickLab 实验，看我们怎样搭建这种环境</span>
+        <span class="foot-num">05 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 06 · Harness 工作定义 ==================== -->
+    <section class="slide dark" data-slide="6">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>B · 概念 · 工作定义</span></div>
+        <div class="badges"><span class="badge badge-cyan">概念示意</span><span class="badge">无思维链</span></div>
+      </div>
+      <h1 class="slide-title">模型提出下一步，Harness 决定环境怎么执行与何时结束</h1>
+      <div class="body" style="gap:24px;">
+        <div class="quote-bar">工作定义：Harness 是围绕模型组织<strong>上下文、工具执行、反馈、状态、权限、预算和结束条件</strong>的运行机制。</div>
+        <div class="svg-box flex-1" data-visual="agentLoopSeq"></div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">说明：只展示边界两侧可观测的请求与执行事件，不展示也不编造模型内部思维链</span>
+        <span class="foot-num">06 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 07 · Codex 拆解 ==================== -->
+    <section class="slide light" data-slide="7">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>B · 概念 · Codex 实例</span></div>
+        <div class="badges"><span class="badge badge-cyan">官方资料</span><span class="badge">CLI 0.144.4</span></div>
+      </div>
+      <h1 class="slide-title">一次 Vue 组件修改，Codex 的每一层都在哪生效？</h1>
+      <div class="body" style="gap:28px;">
+        <div class="grid-4" style="gap:20px;">
+          <div class="panel">
+            <div class="panel-title"><span>1. 产品入口与模型</span></div>
+            <p class="panel-sub">桌面 App / IDE / CLI 接收任务，驱动无状态模型 API 发起多步循环。</p>
+          </div>
+          <div class="panel panel-cyan">
+            <div class="panel-title"><span>2. 规则与工作区</span></div>
+            <p class="panel-sub"><code class="inline">AGENTS.md</code>、目录结构、代码契约决定模型先读什么、按什么约束写。</p>
+          </div>
+          <div class="panel panel-amber">
+            <div class="panel-title"><span>3. 工具与观测</span></div>
+            <p class="panel-sub">终端跑单测、浏览器截真实画面，把报错与 DOM 状态回填下一轮。</p>
+          </div>
+          <div class="panel panel-green">
+            <div class="panel-title"><span>4. 审批与沙箱</span></div>
+            <p class="panel-sub">沙箱限制写范围，审批策略决定高危命令是否先问人再放行。</p>
+          </div>
+        </div>
+        <div class="panel panel-flat" style="gap:18px;">
+          <div class="panel-title"><span>明天就能照做的 4 步工程工作法</span><span class="badge badge-green">可执行实践</span></div>
+          <div class="grid-4">
+            <div class="panel" style="padding:18px 22px;"><strong style="font-size:24px;color:var(--cyan);">① 明确目标</strong><span class="panel-sub">只改哪个组件、什么不能动</span></div>
+            <div class="panel" style="padding:18px 22px;"><strong style="font-size:24px;color:var(--cyan);">② 给可执行检查</strong><span class="panel-sub">单测 / 构建 / 截图命令</span></div>
+            <div class="panel" style="padding:18px 22px;"><strong style="font-size:24px;color:var(--amber);">③ 失败原样回传</strong><span class="panel-sub">保留报错栈、坐标或断言差异</span></div>
+            <div class="panel" style="padding:18px 22px;"><strong style="font-size:24px;color:var(--green);">④ 索要验收证据</strong><span class="panel-sub">看真实通过记录与界面截图</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">参考：openai.com/index/unrolling-the-codex-agent-loop/ · openai.com/index/harness-engineering/ · 具体协议以本机 0.144.4 为准</span>
+        <span class="foot-num">07 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 08 · 四层与映射 ==================== -->
+    <section class="slide dark" data-slide="8">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>B · 概念 · 统一词汇</span></div>
+        <div class="badges"><span class="badge badge-cyan">概念示意</span></div>
+      </div>
+      <h1 class="slide-title">四层讲能力，三阶段讲改造边界；先把积木映射到研发</h1>
+      <div class="body grid-2-wide-right" style="gap:40px;align-items:center;">
+        <div style="display:flex;flex-direction:column;gap:14px;height:100%;justify-content:center;">
+          <div class="svg-box" style="height:520px;" data-visual="fourLayerBrick"></div>
+          <p class="panel-sub" style="text-align:center;">四层讲能力维度 · 后文 <strong>Extend / Embed / Customize</strong> 讲工程介入位置</p>
+        </div>
+        <div class="panel" style="padding:22px 26px;">
+          <table class="deck-table" style="font-size:23px;">
+            <thead><tr><th>BrickLab 积木概念</th><th>软件研发对应物</th></tr></thead>
+            <tbody>
+              <tr><td>零件库（5 尺寸 × 10 颜色）</td><td>代码与组件库</td></tr>
+              <tr><td>积木编辑（place / remove / batch）</td><td>代码修改 / 补丁</td></tr>
+              <tr><td>现场状态（inspect）</td><td>DOM、日志或接口响应</td></tr>
+              <tr><td>画布截图（render）</td><td>浏览器或模拟器截图</td></tr>
+              <tr><td>几何检查（validate）</td><td>编译、Lint 与基础检查</td></tr>
+              <tr><td>设计图纸（v2）</td><td>需求文档与接口规范</td></tr>
+              <tr><td>任务验收（assessInset）</td><td>业务测试与契约断言</td></tr>
+              <tr class="hl"><td>停止拦截（turn-stopping）</td><td>交付门禁 / CI 守卫</td></tr>
+            </tbody>
+          </table>
+          <p class="panel-sub" style="font-size:20px;">⚠ 边界：BrickLab 支撑规则只看底格接触，未模拟真实重心与承重。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">说明：后续各阶段仅以一两句呼应上述映射，不再重复展开</span>
+        <span class="foot-num">08 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 09 · Extend 效果演示 ==================== -->
+    <section class="slide dark" data-slide="9">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C1 · Extend · 给 Agent 一个积木世界</span></div>
+        <div class="badges"><span class="badge badge-green">项目实测</span><span class="badge badge-cyan">数据回放</span></div>
+      </div>
+      <h1 class="slide-title">Extend：从空底板到 1,122 件现代别墅，分 7 批落地</h1>
+      <div class="body no-deck-keys" style="gap:18px;">
+        <div class="media-frame flex-1" style="background:#E9EDF4;">
+          <video id="extend-video" src="assets/extend-growth.webm" poster="assets/extend-00.png" muted playsinline preload="metadata"></video>
+          <img id="extend-frame" src="assets/extend-00.png" alt="Extend 关键帧回放" style="display:none;" />
+          <div id="ext-caption" class="media-cap">Extend 连续生长短片（基于真实导出快照录制，无声）</div>
+          <div class="media-cap top-right">固定机位 · 脚本可由 Codex 编写</div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+          <div class="btn-row">
+            <button id="ext-play" type="button" class="btn active">播放短片</button>
+            <button id="ext-mode" type="button" class="btn">切换关键帧步进</button>
+            <button id="ext-reset" type="button" class="btn">复位</button>
+          </div>
+          <div id="ext-batches" class="btn-row"></div>
+        </div>
+        <p id="ext-meta" class="panel-sub" style="font-size:21px;min-height:1.4em;">1,122 件 · 7 批成功 · 1 批碰撞拒收</p>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">素材：assets/extend/sun-villa.json 按实测批次切片在隔离渲染器录制 · 注：并非每块积木对应一次模型请求</span>
+        <span class="foot-num">09 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 10 · Extend 架构 ==================== -->
+    <section class="slide light" data-slide="10">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>C1 · Extend · 系统架构</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span></div>
+      </div>
+      <h1 class="slide-title">只有一个写入真相：Codex CLI 和网页共用同一个积木世界</h1>
+      <div class="body" style="gap:24px;">
+        <div class="svg-box" style="height:490px;" data-visual="unifiedArch" data-visual-arg="extend"></div>
+        <div class="grid-2" style="gap:28px;">
+          <pre class="code sm"><span class="c">// 真实积木记录：二楼凉棚横条（rotate 90° → 占 x=19..22）</span>
+{ <span class="k">"id"</span>: <span class="s">"slat_1892"</span>, <span class="k">"type"</span>: <span class="s">"1x4"</span>, <span class="k">"color"</span>: <span class="s">"tan"</span>,
+  <span class="k">"x"</span>: <span class="n">19</span>, <span class="k">"y"</span>: <span class="n">12</span>, <span class="k">"z"</span>: <span class="n">5</span>, <span class="k">"rotation"</span>: <span class="n">90</span> }</pre>
+          <div class="panel panel-cyan" style="justify-content:center;padding:20px 26px;">
+            <p class="panel-text" style="font-size:26px;"><strong>关键约束：</strong>Protocol（Zod）管输入契约，Core 纯函数算碰撞，Web 与引擎共用同一个 <code class="inline">footprint()</code> 函数——画出的位置与检查的位置永远一致。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">源码：experiments/bricklab/packages/protocol · packages/core · packages/cli/main.ts · apps/server/main.ts</span>
+        <span class="foot-num">10 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 11 · Extend 碰撞与分工 ==================== -->
+    <section class="slide dark" data-slide="11">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C1 · Extend · 反馈与分工</span></div>
+        <div class="badges"><span class="badge badge-amber">碰撞实测复现</span><span class="badge badge-green">项目实测</span></div>
+      </div>
+      <h1 class="slide-title">933 件时 4 处碰撞被整批拒绝，结构化错误让 Codex 自己修对</h1>
+      <div class="body grid-2-wide-left" style="gap:34px;">
+        <div style="display:flex;flex-direction:column;gap:18px;min-height:0;">
+            <div class="media-frame" style="height:310px;background:#E9EDF4;">
+              <img src="assets/extend-collision.png" alt="凉棚横条与屋檐碰撞位置局部特写" style="object-fit:cover;object-position:35% 42%;" />
+              <div class="media-cap warn">复现示意：slat_1892 (x=18) 与 roof_1800 冲突（4 处）</div>
+            </div>
+          <pre class="code sm"><span class="c">// 首条结构化错误（stdout JSON + 退出码 1）</span>
+{ <span class="w"><span class="k">"code"</span>: <span class="s">"COLLISION"</span>, <span class="k">"id"</span>: <span class="s">"slat_1892"</span>,</span>
+  <span class="k">"other"</span>: <span class="s">"roof_1800"</span>, <span class="k">"at"</span>: [<span class="n">18</span>, <span class="n">12</span>, <span class="n">5</span>] }
+
+<span class="c">// Core.apply() 原子回滚（摘要）</span>
+<span class="k">const</span> errors = validate(next);
+<span class="h"><span class="k">if</span> (errors.length) <span class="k">return</span> { ok: <span class="n">false</span>, scene: current, errors };</span></pre>
+        </div>
+        <div class="panel" style="justify-content:space-between;">
+          <div>
+            <div class="panel-title" style="margin-bottom:16px;"><span>Extend 的工程分工</span><span class="badge badge-cyan">不改 Codex 循环</span></div>
+            <table class="deck-table" style="font-size:23px;">
+              <thead><tr><th>Codex 负责</th><th>BrickLab 补充</th></tr></thead>
+              <tbody>
+                <tr><td>理解需求、写生成脚本</td><td>AGENTS.md 与搭建指南</td></tr>
+                <tr><td>调用 CLI 批量提交</td><td>32³ 网格、唯一写入服务</td></tr>
+                <tr><td>读错误、外移一格重交</td><td>结构化错误、原子回滚</td></tr>
+                <tr><td>复查成品（933→1,000→1,122）</td><td>validate + render 截图</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel panel-amber" style="padding:18px 22px;">
+            <p class="panel-sub" style="color:#FEF3C7;font-size:22px;"><strong>过程事实：</strong>第 12 批整批拒收后，先 <code class="inline">inspect</code> 确认仍为 933 件，再外移 1 格提交通过（见附录 A2）。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">复现：以 Core 回放 assets/extend/sun-villa.json 并还原 8 段横条 x 坐标，复现 4 处碰撞（x=18, y=12, z=5/7/9/11）</span>
+        <span class="foot-num">11 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 12 · Embed 效果演示 ==================== -->
+    <section class="slide dark" data-slide="12">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C2 · Embed · 把 Agent 嵌入产品</span></div>
+        <div class="badges"><span class="badge badge-green">项目实测</span><span class="badge">Studio 实拍</span></div>
+      </div>
+      <h1 class="slide-title">Embed：把 Codex 嵌进 BrickLab Studio，画布与对话同屏联动</h1>
+      <div class="body no-deck-keys" style="gap:16px;">
+        <div class="media-frame flex-1" style="background:#EAF1FC;">
+          <div class="hotspot-stage" style="display:flex;align-items:center;justify-content:center;">
+            <div style="position:relative;height:100%;aspect-ratio:1920/1200;">
+              <img src="assets/studio-real.png" alt="BrickLab Studio 实测截图，Codex 执行 brick_render 与 brick_validate" style="width:100%;height:100%;display:block;" />
+              <div class="hotspot-ring pink" data-hotspot-ring="1" style="left:7%;top:10%;width:55%;height:81%;">
+                <div class="hotspot-tag" style="color:var(--pink);">① 三维画布 · 点击选中积木 ID</div>
+              </div>
+              <div class="hotspot-ring" data-hotspot-ring="2" style="left:65%;top:41%;width:33%;height:14%;">
+                <div class="hotspot-tag" style="color:var(--cyan-dark);">② 真实调用：brick_render #2 / brick_validate #3</div>
+              </div>
+              <div class="hotspot-ring green" data-hotspot-ring="3" style="left:4%;top:92%;width:61%;height:7%;">
+                <div class="hotspot-tag" style="color:var(--green-dark);">③ 底部操作日志：#序号 与右侧一一对应</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+          <div class="btn-row">
+            <button type="button" class="btn active" data-hotspot-btn="0">全景</button>
+            <button type="button" class="btn" data-hotspot-btn="1">① 选中区域</button>
+            <button type="button" class="btn" data-hotspot-btn="2">② 真实工具记录</button>
+            <button type="button" class="btn" data-hotspot-btn="3">③ 操作日志对照</button>
+          </div>
+          <span id="studio-hotspot-note" class="panel-sub" style="font-size:21px;"></span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">素材：research/evidence/e2/studio.png（真实 Codex CLI 0.144.4 只读检查会话；未修改别墅）</span>
+        <span class="foot-num">12 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 13 · Embed 架构 ==================== -->
+    <section class="slide light" data-slide="13">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>C2 · Embed · 系统架构</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span><span class="badge">双向协议</span></div>
+      </div>
+      <h1 class="slide-title">产品接管交互，经由 App Server 双向协议把领域工具交回 Codex</h1>
+      <div class="body" style="gap:24px;">
+        <div class="svg-box" style="height:490px;" data-visual="unifiedArch" data-visual-arg="embed"></div>
+        <div class="grid-3" style="gap:24px;">
+          <div class="panel panel-cyan" style="padding:20px 24px;">
+            <strong style="font-size:23px;color:var(--cyan);">JSON-RPC vs SSE</strong>
+            <span class="panel-sub" style="font-size:21px;">宿主↔Codex 走 stdio 双向 JSON-RPC；宿主→浏览器推送状态与调用日志走 SSE。</span>
+          </div>
+          <div class="panel" style="padding:20px 24px;">
+            <strong style="font-size:23px;color:var(--ink);">线程 vs 场景存档</strong>
+            <span class="panel-sub" style="font-size:21px;">对话线程在内存（重启消失）；建筑保存在独立 <code class="inline">studio.json</code>，不污染阶段一。</span>
+          </div>
+          <div class="panel panel-amber" style="padding:20px 24px;">
+            <strong style="font-size:23px;color:var(--amber);">停止 ≠ 撤销</strong>
+            <span class="panel-sub" style="font-size:21px;">点击停止会冻结新写入并请求中断，但已提交批次保留；撤销需另存历史快照。</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">源码：experiments/bricklab/apps/server/studio/{rpc,agent,tools}.ts · 实测 CLI 0.144.4（dynamicTools 实验协议）</span>
+        <span class="foot-num">13 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 14 · Embed “这朵花” ==================== -->
+    <section class="slide dark" data-slide="14">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C2 · Embed · 对象上下文与边界</span></div>
+        <div class="badges"><span class="badge badge-amber">确定性工具实测</span><span class="badge badge-green">源码确认</span></div>
+      </div>
+      <h1 class="slide-title">选中“这朵花”补足上下文，也暴露出三层不同的完成判据</h1>
+      <div class="body no-deck-keys" style="gap:22px;">
+        <div class="grid-2-wide-left flex-1" style="gap:30px;">
+          <div class="media-frame" style="background:#EAF1FC;">
+            <img id="flower-img" src="assets/embed-flower-sel.png" alt="Studio 选中与换色演示" style="object-fit:cover;object-position:92% 52%;" />
+            <div id="flower-cap" class="media-cap">① 选中红花（亮粉色透视高亮 · id=flower_1972）</div>
+            <div class="media-cap top-right">非在线模型回合 · 确定性工具复现</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;justify-content:space-between;">
+            <div class="btn-row">
+              <button type="button" class="btn active" data-flower-btn="0">① 选中注入</button>
+              <button type="button" class="btn" data-flower-btn="1">② 同批换色</button>
+              <button type="button" class="btn" data-flower-btn="2">③ 结果比对</button>
+            </div>
+            <pre id="flower-code" class="code sm" style="flex:1;"></pre>
+            <div class="panel panel-flat" style="padding:16px 20px;">
+              <p class="panel-sub" style="font-size:21px;">说明：两轮小场景实测（放底座→刷新→加屋顶）与本页换花色工具验证来自不同记录，<strong>未拼成一次在线会话</strong>。</p>
+            </div>
+          </div>
+        </div>
+        <div class="quote-bar amber" style="text-align:center;font-size:32px;">
+          <span style="color:var(--cyan);">回合完成</span>　≠　<span style="color:var(--amber);">几何通过</span>　≠　<span style="color:var(--green);">满足业务要求（只改这一朵）</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">原话：“把这朵花换成紫色，保留它的位置和编号，其他地方都别动。” · Embed 仍沿用 Codex 自身执行循环</span>
+        <span class="foot-num">14 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 15 · Customize 破题 ==================== -->
+    <section class="slide dark" data-slide="15">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C3 · Customize · 参与运行时决策</span></div>
+        <div class="badges"><span class="badge badge-green">项目实测</span><span class="badge badge-amber">第三阶段占四成</span></div>
+      </div>
+      <h1 class="slide-title">Customize：同一根凉棚立柱，两个位置都能通过几何检查</h1>
+      <div class="body" style="gap:24px;">
+        <div class="quote-bar">用户原话：“帮我修复一下别墅二楼损坏的凉棚。”（移除右前柱后，剩 1,118 块）</div>
+        <div class="grid-3 flex-1">
+        <div class="panel" style="padding:16px;">
+            <div class="media-frame flex-1" style="background:#E9EDF4;"><img src="assets/p2-missing.png" alt="凉棚缺柱，横梁失去支撑" /></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:26px;">缺柱起点</strong>
+              <span class="badge badge-pink">✗ 几何失败</span>
+            </div>
+            <p class="panel-sub" style="font-size:21px;">横梁沿 Z 覆盖 9–12 格，此刻失去支撑。</p>
+          </div>
+          <div class="panel" style="padding:16px;border-color:var(--amber);">
+            <div class="media-frame flex-1" style="background:#E9EDF4;"><img src="assets/p2-fixed.png" alt="立柱位于 Z=12，与原版齐平" /></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:26px;color:var(--amber);">齐平安装 · Z=12</strong>
+              <span class="badge badge-amber">△ 几何通过</span>
+            </div>
+            <p class="panel-sub" style="font-size:21px;">与原版别墅对称，但<strong>不符合图纸 v2</strong>。</p>
+          </div>
+          <div class="panel" style="padding:16px;border-color:var(--green);">
+            <div class="media-frame flex-1" style="background:#E9EDF4;"><img src="assets/p2-shifted.png" alt="立柱位于 Z=11，符合图纸 v2" /></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:26px;color:var(--green);">内退一格 · Z=11</strong>
+              <span class="badge badge-green">✓ 图纸通过</span>
+            </div>
+            <p class="panel-sub" style="font-size:21px;">满足几何支撑，且<strong>符合本次图纸 v2</strong>。</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">素材：experiments/deepseek-harness/p2/{missing,fixed,shifted}.png · 看起来对称、搭得起来、符合图纸，是三个不同判断</span>
+        <span class="foot-num">15 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 16 · DSH 平台结构 ==================== -->
+    <section class="slide light" data-slide="16">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>C3 · Customize · 1 / 6 平台结构</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span><span class="badge">提交 9e7a0955</span></div>
+      </div>
+      <h1 class="slide-title">DeepSeek Harness：没有特权内核，连循环本身都是可替换插件</h1>
+      <div class="body" style="gap:22px;">
+        <div class="panel" style="padding:20px 26px;background:var(--elev);">
+          <div class="panel-title"><span>① 入口产品层（进程与登录彼此独立）</span><span class="badge">区分版本</span></div>
+          <div class="grid-4" style="gap:16px;">
+            <div class="panel" style="padding:14px 18px;"><strong>桌面端 Desktop</strong><span class="panel-sub" style="font-size:18px;">实测 0.2.1-rc.1 (x64)</span></div>
+            <div class="panel" style="padding:14px 18px;"><strong>Web Host</strong><span class="panel-sub" style="font-size:18px;">dsh web · HTTP/WS</span></div>
+            <div class="panel panel-cyan" style="padding:14px 18px;"><strong>CLI Headless</strong><span class="panel-sub" style="font-size:18px;">实测 0.3.0-rc.4（本实验）</span></div>
+            <div class="panel" style="padding:14px 18px;"><strong>SDK / ACP</strong><span class="panel-sub" style="font-size:18px;">stdio JSON-RPC 子进程</span></div>
+          </div>
+        </div>
+        <div class="panel panel-cyan" style="padding:18px 26px;">
+          <div class="panel-title"><span>② 装配层：profile + bundle + cordis.patch.yml</span><span class="badge badge-cyan">配置叠加</span></div>
+          <p class="panel-sub" style="font-size:22px;">每个 <code class="inline">dsh</code> 进程从空列表按顺序叠层组合插件树；正式扩展通过 <code class="inline">package.json</code> 的 <code class="inline">dsh.bundle</code> 声明补丁。</p>
+        </div>
+        <div class="panel" style="padding:20px 26px;">
+          <div class="panel-title"><span>③ Cordis 插件容器（服务依赖 + 类型化事件 + 可撤销副作用）</span><span class="badge badge-green">可替换组件</span></div>
+          <div class="grid-4" style="gap:16px;">
+            <div class="panel panel-amber" style="padding:14px 18px;"><strong>Agent Loop</strong><span class="panel-sub" style="font-size:18px;">ctx.agentLoop</span></div>
+            <div class="panel" style="padding:14px 18px;"><strong>模型适配器</strong><span class="panel-sub" style="font-size:18px;">ctx.llm · registerAdapter</span></div>
+            <div class="panel" style="padding:14px 18px;"><strong>工具注册与流水线</strong><span class="panel-sub" style="font-size:18px;">ctx.tools · defineTool</span></div>
+            <div class="panel" style="padding:14px 18px;"><strong>会话日志与投影</strong><span class="panel-sub" style="font-size:18px;">ctx.sessions · 追加日志</span></div>
+          </div>
+        </div>
+        <p class="panel-sub" style="font-size:22px;"><strong>选择理由：</strong>落在可接入的生命周期扩展点与本项目实际验证——不用模型品牌解释结果，也不断言其他 Harness 做不到。</p>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">来源：github.com/deepseek-ai/deepseek-harness @ 9e7a0955611d0ce6ad198b8b750cbb90ee1d120b · docs/architecture.md</span>
+        <span class="foot-num">16 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 17 · 三种接入位置 ==================== -->
+    <section class="slide light" data-slide="17">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>C3 · Customize · 2 / 6 三种接入位置</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span></div>
+      </div>
+      <h1 class="slide-title">Extend、Embed、Customize：三种介入位置在代码层的本质差异</h1>
+      <div class="body" style="gap:24px;">
+        <div class="grid-3 flex-1" style="gap:26px;">
+          <div class="panel">
+            <div class="panel-title"><span>Extend · 外部命令</span><span class="badge">第 1 阶段</span></div>
+            <pre class="code sm"><span class="c"># 模型在终端主动调用 CLI</span>
+pnpm brick batch -
+pnpm brick validate
+<span class="c"># 退出码 1 → 模型自己决定</span>
+<span class="c"># 是否修复、什么时候停</span></pre>
+            <p class="panel-sub" style="margin-top:auto;"><strong>边界：</strong>系统不拦截停止；模型如果不调用验收工具，回合也能直接结束。</p>
+          </div>
+          <div class="panel panel-cyan">
+            <div class="panel-title"><span>Embed · 宿主答工具</span><span class="badge badge-cyan">第 2 阶段</span></div>
+            <pre class="code sm"><span class="c">// 宿主响应 App Server 回调</span>
+<span class="k">if</span> (method === <span class="s">"item/tool/call"</span>) {
+  <span class="k">const</span> r = <span class="k">await</span> executeTool(
+    world, base, p.tool, p.args);
+  <span class="k">return</span> response(r.ok, r);
+}</pre>
+            <p class="panel-sub" style="margin-top:auto;"><strong>边界：</strong>产品能补全选中上下文与执行权限，但执行循环仍完全由 Codex 控制。</p>
+          </div>
+          <div class="panel panel-amber">
+            <div class="panel-title"><span>Customize · 运行时钩子</span><span class="badge badge-amber">第 3 阶段</span></div>
+            <pre class="code sm" style="font-size:19px;padding:18px 20px;"><span class="c">// 即使模型没调验收工具</span>
+<span class="h">ctx.on(<span class="s">"agent/turn-stopping"</span>, () =&gt; {</span>
+  <span class="k">const</span> r = assessInset(scene);
+  <span class="k">if</span> (!r.ok &amp;&amp; canSteer)
+    <span class="h">agent.steer(msg(r));</span>
+});</pre>
+            <p class="panel-sub" style="margin-top:auto;"><strong>边界：</strong>准备停止时系统<strong>必然执行验收</strong>，失败可在同一回合注入反馈继续。</p>
+          </div>
+        </div>
+        <div class="panel panel-flat" style="padding:18px 26px;">
+          <p class="panel-sub" style="font-size:22px;"><strong>对应路径：</strong>Codex 体系也可研究 <code class="inline">Stop Hook</code>（返回 <code class="inline">decision=block</code>）或应用层外部编排；完整对比与成本边界见附录 <strong>[A5]</strong>。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">注：以上代码为机制对照摘要（缩写自 packages/cli、apps/server/studio/agent.ts、runtime/p5/index.ts）</span>
+        <span class="foot-num">17 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 18 · 插件清单与分层 ==================== -->
+    <section class="slide dark" data-slide="18">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C3 · Customize · 3 / 6 插件清单</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span><span class="badge">两代插件</span></div>
+      </div>
+      <h1 class="slide-title">我们写了两代插件，把业务规则装进官方运行时的最外侧插槽</h1>
+      <div class="body grid-2" style="gap:34px;">
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <table class="deck-table" style="font-size:22px;">
+            <thead><tr><th>插件名</th><th>用途与构建</th><th>工具 / 状态</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>dsh-bricklab-villa</strong><br><span style="color:var(--muted);font-size:17px;">早期 · P3 封装</span></td>
+                <td>双端（桌面/CLI）工具接入验证</td>
+                <td>复用 5 个积木工具 + <code class="inline">brick_accept</code>；无停止钩子</td>
+              </tr>
+              <tr class="hl">
+                <td><strong>dsh-bricklab-p5</strong><br><span style="color:var(--cyan);font-size:17px;">图纸版 · --open-drawing</span></td>
+                <td>停止验收与公开图纸两轮 CLI 实验</td>
+                <td>独立副本 + <code class="inline">p5_drawing / p5_inspect / p5_batch / p5_accept</code></td>
+              </tr>
+            </tbody>
+          </table>
+          <pre class="code sm"><span class="c">// runtime/p5/package.json（关键字段）</span>
+{ <span class="k">"name"</span>: <span class="s">"dsh-bricklab-p5"</span>,
+  <span class="k">"dsh"</span>: { <span class="h"><span class="k">"bundle"</span>: { <span class="k">"patch"</span>: <span class="s">"./cordis.patch.yml"</span> }</span> } }
+<span class="c">// cordis.patch.yml</span>
+- insert: [{ id: bricklab-p5, name: dsh-bricklab-p5 }]</pre>
+        </div>
+        <div class="panel" style="gap:16px;justify-content:center;">
+          <div class="panel-title"><span>四层插槽拓扑（职责隔离）</span></div>
+          <div class="panel panel-flat" style="padding:16px 20px;"><strong style="color:var(--muted);">L1 官方平台</strong><span class="panel-sub" style="font-size:20px;">dsh CLI 0.3.0-rc.4 · Cordis · AgentLoop · LLM Adapter</span></div>
+          <div class="panel panel-cyan" style="padding:16px 20px;"><strong style="color:var(--cyan);">L2 我们的插件（dsh-bricklab-p5）</strong><span class="panel-sub" style="font-size:20px;">独立工作目录与场景副本 · 预算与生命周期监听</span></div>
+          <div class="panel panel-green" style="padding:16px 20px;"><strong style="color:var(--green);">L3 插件内工具与验收器</strong><span class="panel-sub" style="font-size:20px;">p5_drawing · p5_inspect · p5_batch · p5_accept → assessInset</span></div>
+          <div class="panel panel-amber" style="padding:16px 20px;"><strong style="color:var(--amber);">L4 外部观察台 / 离线回放</strong><span class="panel-sub" style="font-size:20px;">只读事件日志（events.jsonl）· P6 旧样本与图纸版分开存放</span></div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">核对：runtime/bricklab/{package.json,cordis.patch.yml,index.ts} · runtime/p5/{package.json,cordis.patch.yml,build.mjs,index.ts}</span>
+        <span class="foot-num">18 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 19 · 上下文与编辑 ==================== -->
+    <section class="slide light" data-slide="19">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>C3 · Customize · 4 / 6 上下文与编辑</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span><span class="badge badge-amber">真实代码摘录</span></div>
+      </div>
+      <h1 class="slide-title">改变模型看到的对话，和改变真实的场景，发生在两条不同通路</h1>
+      <div class="body" style="gap:24px;">
+        <div class="grid-2 flex-1" style="gap:32px;">
+          <div class="panel panel-cyan">
+            <div class="panel-title"><span>通路 A · 改“模型下一步看见的消息”</span><span class="badge badge-cyan">不改场景</span></div>
+            <pre class="code sm"><span class="c">// runtime/p5/index.ts · agent/pre-step</span>
+<span class="k">const</span> decision = <span class="k">await</span> next();
+<span class="k">const</span> routing = createUserMessage({
+  source: { kind: <span class="s">"bricklab-p5"</span> },
+  content: [{ type: <span class="s">"text"</span>, text: ctx + rules }],
+});
+<span class="h"><span class="k">return</span> { ...decision, messages: [...decision.messages, routing] };</span></pre>
+            <p class="panel-sub" style="font-size:21px;">附带预算控制：<code class="inline">agent/request</code> 拦截单次 <code class="inline">maxTokens</code>（8,192）与总输出（20,480），<code class="inline">session/event</code> 记录只读事件。</p>
+          </div>
+          <div class="panel panel-green">
+            <div class="panel-title"><span>通路 B · 改“真实积木世界副本”</span><span class="badge badge-green">状态变更</span></div>
+            <pre class="code sm"><span class="c">// runtime/p5/index.ts · p5_batch.execute</span>
+<span class="k">const</span> { result } = <span class="k">await</span> executeTool(
+  run.world, <span class="s">""</span>, <span class="s">"brick_batch"</span>,
+  { lines: expandColumn(args.lines, scene) }
+);
+<span class="h">run.log(<span class="s">"batch"</span>, { ok: result.ok, seq: result.seq });</span>
+<span class="k">return</span> JSON.stringify(result);</pre>
+            <p class="panel-sub" style="font-size:21px;">每次编辑都经 Core 校验并原子落盘；失败回滚不改变现场，成功才推进 <code class="inline">seq</code>。</p>
+          </div>
+        </div>
+        <div class="quote-bar amber" style="font-size:28px;">
+          概念辨析：Cordis 的插件 <strong>Context</strong>（依赖注入容器） ≠ 发给大模型的 <strong>Context</strong>（消息与工具上下文）。
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">源码摘录：experiments/deepseek-harness/runtime/p5/index.ts（有极简排版缩写，逻辑与原文件一致）</span>
+        <span class="foot-num">19 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 20 · 停止前的最后机会 ==================== -->
+    <section class="slide dark" data-slide="20">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C3 · Customize · 5 / 6 停止前的最后机会</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span><span class="badge badge-amber">真实反例</span></div>
+      </div>
+      <h1 class="slide-title">停止前拦截：turn-stopping 与 steer 让修复留在同一回合</h1>
+      <div class="body grid-2-wide-left" style="gap:30px;align-items:center;">
+        <div class="svg-box" style="height:600px;" data-visual="stoppingFlow"></div>
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="panel panel-green" style="padding:22px 26px;">
+            <div class="panel-title"><span>最终交付成功判据</span></div>
+            <pre class="code sm"><span class="h">accepted = report.ok</span>          <span class="c">// 业务验收通过</span>
+  &amp;&amp; !run.failed              <span class="c">// 未超时或取消</span>
+  &amp;&amp; reason === <span class="s">"completed"</span>;  <span class="c">// 回合正常完成</span></pre>
+          </div>
+          <div class="panel panel-amber" style="padding:22px 26px;">
+            <div class="panel-title"><span>真实反例：max-tokens 的黏性</span><span class="badge badge-amber">0.2.1 桌面实测</span></div>
+            <p class="panel-sub" style="color:#FEF3C7;font-size:21px;">早期桌面实验（单步上限 1,536 / 4,096）里，模型 <code class="inline">steer</code> 后已修好凉棚，但因曾触发 <code class="inline">max-tokens</code>，循环结束原因不会降级覆盖——<strong>场景修好也不记成功</strong>。</p>
+          </div>
+          <div class="panel panel-flat" style="padding:20px 24px;">
+            <div class="panel-title"><span>图纸实验预算硬上限</span></div>
+            <p class="panel-sub" style="font-size:20px;">最多 <strong>8 次请求</strong> · <strong>3 次批量编辑</strong> · <strong>1 次反馈</strong> · 90s 超时 · 单步 8,192 / 总输出 20,480 token。<br><em>网络重试（llm-retry）与业务修复须分开计数。</em></p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">上游源码：packages/core/agent-loop/src/agent.ts#L375-L385（固定提交 9e7a0955）· 实测反例见 research/03-official-product.md</span>
+        <span class="foot-num">20 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 21 · 全场重点交互回放 ==================== -->
+    <section class="slide dark" data-slide="21">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>D · 现场演示 · 离线真实事件回放</span></div>
+        <div class="badges"><span class="badge badge-cyan">数据回放</span><span class="badge badge-amber">含假设推演分支</span></div>
+      </div>
+      <h1 class="slide-title">意外发生了：公开图纸第 2 次，模型在拦截前自己发现了错柱</h1>
+      <div class="body no-deck-keys" style="gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div class="btn-row">
+            <button type="button" class="btn active" data-replay-tab="0">公开图纸 · 模型自检（#2）</button>
+            <button type="button" class="btn" data-replay-tab="1">旧实验 · 仅观察（关）</button>
+            <button type="button" class="btn" data-replay-tab="2">旧实验 · 强制验收（开）</button>
+          </div>
+          <span id="rp-dur" style="font-family:var(--font-mono);font-size:19px;color:var(--cyan);"></span>
+        </div>
+        <p id="rp-note" class="panel-sub" style="font-size:20px;line-height:1.35;"></p>
+
+        <div class="replay-wrap">
+          <div style="display:flex;flex-direction:column;gap:12px;min-height:0;overflow:hidden;">
+            <div class="media-frame" style="flex:1;min-height:200px;background:#E9EDF4;">
+              <img id="rp-img" src="assets/p2-missing.png" alt="凉棚立柱状态参考图" />
+              <div id="rp-scene" class="media-cap warn">缺柱起点</div>
+              <div class="media-cap top-right">图纸 v2 目标：Z=11</div>
+            </div>
+            <div class="panel" style="padding:14px 20px;gap:4px;flex-shrink:0;">
+              <div id="rp-head" style="font-size:25px;font-weight:750;"></div>
+              <div id="rp-detail" style="font-size:20px;color:#E2E8F0;line-height:1.38;"></div>
+            </div>
+            <div id="rp-cf-box" class="counterfactual-box" hidden style="padding:14px 18px;gap:8px;flex-shrink:0;">
+              <div class="cf-head" style="font-size:20px;">
+                <span>⚠ 机制推演 · 假如此刻模型直接停止（未实际执行）</span>
+                <span class="badge badge-amber" style="font-size:15px;padding:3px 10px;">推演分支</span>
+              </div>
+              <div class="btn-row">
+                <button id="rp-cf-off" type="button" class="btn amber" style="font-size:18px;padding:7px 16px;">关闭强制验收</button>
+                <button id="rp-cf-on" type="button" class="btn amber" style="font-size:18px;padding:7px 16px;">开启强制验收</button>
+                <button id="rp-cf-back" type="button" class="btn" style="margin-left:auto;font-size:18px;padding:7px 16px;">返回真实回放 →</button>
+              </div>
+              <div id="rp-cf-out" class="cf-body" style="font-size:19px;line-height:1.38;"></div>
+            </div>
+          </div>
+
+          <div class="panel" style="padding:16px 18px;gap:10px;min-height:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:17px;color:var(--muted);">
+              <strong>实测关键事件 · 三轨归属</strong>
+              <span style="display:flex;gap:8px;">
+                <span class="track-pill track-model" style="padding:2px 7px;font-size:14px;">模型自检</span>
+                <span class="track-pill track-harness" style="padding:2px 7px;font-size:14px;">系统验收</span>
+                <span class="track-pill track-turn" style="padding:2px 7px;font-size:14px;">回合结束</span>
+              </span>
+            </div>
+            <div id="rp-list" class="replay-list"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button id="rp-play" type="button" class="btn active">自动播放</button>
+          <button id="rp-cf-btn" type="button" class="btn amber">推演停止（+9.44s 错柱瞬间）</button>
+          <button id="rp-prev" type="button" class="btn">上一步</button>
+          <button id="rp-next" type="button" class="btn">下一步</button>
+          <input id="rp-seek" type="range" min="0" value="0" aria-label="回放进度" style="flex:1;accent-color:#22D3EE;" />
+          <span id="rp-pos" style="font-family:var(--font-mono);font-size:20px;min-width:74px;text-align:right;"></span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">数据来源：open-evidence.json 第 2 次 &amp; evidence.json 前 2 次（离线回放，非 Live）· 画面使用同机位 P2 样本图示意</span>
+        <span class="foot-num">21 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 22 · 两轮实验对照 ==================== -->
+    <section class="slide light" data-slide="22">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>D · 现场演示 · 两轮实验全表</span></div>
+        <div class="badges"><span class="badge badge-green">项目实测</span><span class="badge badge-amber">边界声明</span></div>
+      </div>
+      <h1 class="slide-title">把图纸和验收工具交给模型后，六次都在首次停止前自检合格</h1>
+      <div class="body" style="gap:24px;">
+        <div class="grid-2 flex-1" style="gap:30px;">
+          <div class="panel" style="padding:20px 24px;">
+            <div class="panel-title"><span>旧实验 · 首次停止前无图纸</span><span class="badge badge-amber">不可查图</span></div>
+            <table class="deck-table" style="font-size:20px;">
+              <thead><tr><th>次序</th><th>开关</th><th>过程</th><th style="text-align:right">续跑</th><th style="text-align:right">耗时</th><th>交付</th></tr></thead>
+              <tbody id="tbl-old-runs"></tbody>
+            </table>
+            <p class="panel-sub" style="font-size:19px;margin-top:auto;">只说明“停止时补入外部信息并续跑”有效；强制组额外获得了私有坐标，不能说明模型忽略了已知要求。</p>
+          </div>
+          <div class="panel panel-green" style="padding:20px 24px;">
+            <div class="panel-title"><span>新实验 · 图纸 / 工具 / 规范全公开</span><span class="badge badge-green">信息对等</span></div>
+            <table class="deck-table" style="font-size:20px;">
+              <thead><tr><th>次序</th><th>开关</th><th>模型自检</th><th style="text-align:right">请求</th><th style="text-align:right">耗时</th><th>交付</th></tr></thead>
+              <tbody id="tbl-open-runs"></tbody>
+            </table>
+            <p class="panel-sub" style="font-size:19px;margin-top:auto;">6 次全部先读图、修后主动调 <code class="inline">p5_accept</code>；<strong>系统续跑 0 次</strong>。未观察到开关改变最终结果。</p>
+          </div>
+        </div>
+        <div class="quote-bar amber" style="font-size:25px;">
+          <strong>严守边界：</strong>两轮信息条件不同，<strong>不能拼成同条件胜负</strong>。待验证问题：图纸公开时，若模型真的漏检，强制反馈能否救回？（Intel Mac · CLI 0.3.0-rc.4 · deepseek-flash）
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">来源：experiments/deepseek-harness/runtime/drawing/{evidence,open-evidence}.json · 全部 12 次实测无挑选无重跑</span>
+        <span class="foot-num">22 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 23 · DSH 能力地图 ==================== -->
+    <section class="slide light" data-slide="23">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>C3 · Customize · 6 / 6 平台能力地图</span></div>
+        <div class="badges"><span class="badge badge-green">源码确认</span><span class="badge">提交 9e7a0955</span></div>
+      </div>
+      <h1 class="slide-title">不止停止钩子：DSH 固定版本提供的完整扩展能力地图</h1>
+      <div class="body" style="gap:24px;">
+        <div class="grid-2 flex-1" style="gap:26px;">
+          <div class="panel">
+            <div class="panel-title"><span>1 · 上下文与记忆</span><span class="badge badge-cyan">请求前 / 会话层</span></div>
+            <ul class="clean dense">
+              <li><strong>工作区指令</strong>：<code class="inline">agent-instructions</code> 自动注入 AGENTS.md</li>
+              <li><strong>引用与快照</strong>：<code class="inline">@file</code> 与跨会话只读引用</li>
+              <li><strong>上下文压缩</strong>：<code class="inline">compaction-basic</code> / 输出裁剪 / 图片卸载</li>
+              <li><strong>持久化与投影</strong>：JSONL / SQLite 日志 + 折叠视图</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>2 · 执行与安全</span><span class="badge badge-amber">工具流水线</span></div>
+            <ul class="clean dense">
+              <li><strong>编辑前必读</strong>：<code class="inline">fs-observation-policy</code> 防盲改覆盖</li>
+              <li><strong>补丁与文件</strong>：<code class="inline">fs-patch</code> / <code class="inline">fs-sandbox</code> 写范围围栏</li>
+              <li><strong>进程沙箱</strong>：Linux bwrap/Landlock · macOS Seatbelt</li>
+              <li><strong>审批与护栏</strong>：allow/deny/ask · 重复调用提醒 · 工具超时</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>3 · 模型与外部接入</span><span class="badge badge-green">适配与协议</span></div>
+            <ul class="clean dense">
+              <li><strong>模型 Provider</strong>：<code class="inline">ctx.llm</code> 可插拔适配与 <code class="inline">llm-retry</code> 重试</li>
+              <li><strong>MCP 生态</strong>：<code class="inline">mcp-client</code> / <code class="inline">mcp-manager</code> 暴露外部工具</li>
+              <li><strong>SDK 驱动</strong>：stdio JSON-RPC，供外部 Web/TS/Python 接入</li>
+              <li><strong>ACP 协议</strong>：面向自动化代理客户端的标准服务</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <div class="panel-title"><span>4 · 长程与多 Agent 协作</span><span class="badge">编排层</span></div>
+            <ul class="clean dense">
+              <li><strong>目标驱动</strong>：<code class="inline">goal-round-driver</code> 跨轮持续推进目标</li>
+              <li><strong>子 Agent 委派</strong>：进程内 fork/spawn、Codex、Claude Code、ACP</li>
+              <li><strong>团队任务板</strong>：<code class="inline">agent-team</code> 共享任务归属与依赖</li>
+              <li><strong>定时任务</strong>：<code class="inline">schedule</code> RFC 5545 周期触发</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel panel-amber" style="padding:16px 24px;">
+          <p class="panel-sub" style="color:var(--amber);font-size:21px;"><strong>边界声明：</strong>上述包均核实自本地上游固定提交 <code class="inline">9e7a0955</code> 的 <code class="inline">packages/</code> 目录；<strong>组件存在 ≠ 某 profile 默认开启 ≠ BrickLab 已集成</strong>。详表见附录 <strong>[A4]</strong>。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">核查入口：experiments/deepseek-harness/.p1/upstream/packages/{context,compaction,session,fs,sandbox,guard,llm,mcp,sdk,goal,subagent,team,schedule}/README.md</span>
+        <span class="foot-num">23 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 24 · 可构建产品落点 ==================== -->
+    <section class="slide dark" data-slide="24">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>C3 · Customize · 架构落地设想</span></div>
+        <div class="badges"><span class="badge badge-amber">未来方案（未集成）</span></div>
+      </div>
+      <h1 class="slide-title">基于这些扩展点，研发团队真正能搭出什么系统？</h1>
+      <div class="body grid-2" style="gap:38px;align-items:stretch;">
+        <div class="panel panel-cyan" style="gap:20px;">
+          <div class="panel-title"><span>方案一 · 有验收门禁的修复助手</span><span class="badge badge-cyan">偏 Customize</span></div>
+          <p class="panel-text" style="font-size:26px;">解决“改完代码自己说修好，其实单测没跑或改坏别处”。</p>
+          <ul class="clean dense">
+            <li><strong>防盲改</strong>：挂载 <code class="inline">fs-observation-policy</code> + 沙箱 <code class="inline">workspace-write</code></li>
+            <li><strong>护栏</strong>：启用 <code class="inline">repeat-tool-reminder</code> + 工具超时</li>
+            <li><strong>独立门禁</strong>：<code class="inline">agent/turn-stopping</code> 跑业务单测与契约检查</li>
+            <li><strong>硬预算</strong>：限制修复次数、总 token、并区分 <code class="inline">max-tokens</code></li>
+          </ul>
+          <p class="panel-sub" style="margin-top:auto;font-size:20px;">前置成本：稳定的测试环境、结构化失败输出、费用硬上限。</p>
+        </div>
+        <div class="panel panel-green" style="gap:20px;">
+          <div class="panel-title"><span>方案二 · 团队研发工作台</span><span class="badge badge-green">Embed + Customize</span></div>
+          <p class="panel-text" style="font-size:26px;">解决“AI 不懂项目历史、每个人在黑盒终端各聊各的”。</p>
+          <ul class="clean dense">
+            <li><strong>产品嵌入</strong>：经 <code class="inline">sdk</code> (stdio JSON-RPC) 接进自有 Web 界面</li>
+            <li><strong>上下文</strong>：<code class="inline">agent-instructions</code> + <code class="inline">session-reference</code> 引用历史排查</li>
+            <li><strong>外联工具</strong>：<code class="inline">mcp-client</code> 接入工单、监控与日志系统</li>
+            <li><strong>审计投影</strong>：<code class="inline">session-persistence-sqlite</code> 沉淀可回放证据链</li>
+          </ul>
+          <p class="panel-sub" style="margin-top:auto;font-size:20px;">前置成本：统一鉴权与隔离进程、MCP 接口治理、版本锁死。</p>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">声明：本页为基于已核实扩展点的架构设想，并非 BrickLab 已交付功能</span>
+        <span class="foot-num">24 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 25 · 三阶段对照与落地 ==================== -->
+    <section class="slide light" data-slide="25">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#0E7490"></span><span>E · 收束 · 回到明天的研发工作</span></div>
+        <div class="badges"><span class="badge badge-cyan">工程总结</span><span class="badge">迁移建议</span></div>
+      </div>
+      <h1 class="slide-title">选对介入层，先给你的仓库加上第一条自动验收规则</h1>
+      <div class="body" style="gap:28px;">
+        <table class="deck-table" style="font-size:23px;">
+          <thead><tr><th>阶段</th><th>改动位置</th><th>复用部分</th><th>适用场景</th><th>维护代价</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Extend</strong></td><td>外部环境与领域 CLI</td><td>完整现有 Agent 与循环</td><td>快速给终端 Agent 补齐专业工具</td><td>低</td></tr>
+            <tr class="hl"><td><strong>Embed</strong></td><td>产品界面、宿主与工具协议</td><td>现有执行循环（如 App Server）</td><td>业务用户留在自家界面交互</td><td>中（协议/取消）</td></tr>
+            <tr class="warn"><td><strong>Customize</strong></td><td>运行时插件与生命周期钩子</td><td>底层循环框架、工具与日志</td><td>强门禁、单回合拦截与细粒度策略</td><td>高（版本/预算）</td></tr>
+          </tbody>
+        </table>
+
+        <div class="panel panel-flat" style="gap:16px;">
+          <div class="panel-title"><span>贯穿需求示例：“只改指定组件，不影响其他页面”</span><span class="badge badge-green">迁移建议</span></div>
+          <div class="grid-3" style="gap:22px;">
+            <div class="panel" style="padding:20px 24px;">
+              <strong style="font-size:25px;color:var(--cyan);">iOS 端</strong>
+              <p class="panel-sub" style="font-size:21px;">模拟器启动 + 页面截图 + <strong>XCTest</strong> 定向断言与受影响页面回归。</p>
+            </div>
+            <div class="panel" style="padding:20px 24px;">
+              <strong style="font-size:25px;color:var(--cyan);">Vue 前端</strong>
+              <p class="panel-sub" style="font-size:21px;">无头浏览器快照 + <strong>组件测试</strong> + git diff 限定目录边界。</p>
+            </div>
+            <div class="panel" style="padding:20px 24px;">
+              <strong style="font-size:25px;color:var(--cyan);">Java 后端</strong>
+              <p class="panel-sub" style="font-size:21px;"><strong>接口契约测试</strong> + 集成测试保护存量响应结构与错误码。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">注：三端落点为迁移建议，非本次仓库已实现；离场前请思考你的仓库明天可加的第一条验收规则</span>
+        <span class="foot-num">25 / 26</span>
+      </div>
+    </section>
+
+    <!-- ==================== 26 · 尾声 ==================== -->
+    <section class="slide dark" data-slide="26">
+      <div class="slide-head">
+        <div class="eyebrow"><span data-brick-icon="#22D3EE"></span><span>E · 尾声 · Beyond the Model</span></div>
+        <div class="badges"><span class="badge badge-green">Q &amp; A</span></div>
+      </div>
+      <div class="body" style="justify-content:center;align-items:center;text-align:center;gap:48px;">
+        <div class="grid-2" style="width:1420px;gap:48px;">
+          <div class="panel" style="align-items:center;padding:34px 36px;">
+            <span class="badge badge-cyan">回到开场 · 数学家</span>
+            <p class="panel-text" style="margin-top:8px;">用 <strong>Lean、计算脚本与可复查证明</strong><br>确认一个结论靠得住</p>
+          </div>
+          <div class="panel panel-green" style="align-items:center;padding:34px 36px;">
+            <span class="badge badge-green">回到研发 · 工程师</span>
+            <p class="panel-text" style="margin-top:8px;">用 <strong>可执行环境与独立验收证据</strong><br>确认一次交付靠得住</p>
+          </div>
+        </div>
+        <h1 class="slide-title hero" style="margin:0;font-size:74px;">模型提出候选，<br><span style="color:var(--cyan);">Harness</span> 决定交付边界。</h1>
+        <div class="btn-row">
+          <button type="button" class="btn active" data-open-appendix="0">打开技术附录 [A]</button>
+          <button type="button" class="btn" data-open-notes="1">查看讲者备注 [N]</button>
+          <button type="button" class="btn" data-goto="1">回到封面</button>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span class="foot-source">感谢聆听 · 完整出处、批次数据、DSH 能力全表与精简路线见技术附录 [A] · 2026-12</span>
+        <span class="foot-num">26 / 26</span>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Progress & Subtle HUD -->
+<div id="progress-bar"></div>
+<nav id="hud" aria-label="演示控制">
+  <button id="hud-prev" type="button" title="上一页 (←)">‹</button>
+  <span id="hud-count" class="hud-count">01 / 26</span>
+  <button id="hud-next" type="button" title="下一页 (→)">›</button>
+  <button id="hud-ov" type="button" title="总览 (O)">总览</button>
+  <button id="hud-notes" type="button" title="讲者备注 (N)">备注</button>
+  <button id="hud-appx" type="button" title="技术附录 (A)">附录</button>
+  <button id="hud-fs" type="button" title="全屏 (F)">全屏</button>
+</nav>
+
+<!-- Thumbnail Overview Overlay -->
+<div id="overview-overlay" class="overlay no-deck-keys" hidden>
+  <div class="ov-head">
+    <h2>幻灯片总览（26 张主讲页）</h2>
+    <button id="ov-close" type="button" class="btn">关闭 [Esc]</button>
+  </div>
+  <div id="overview-grid" class="ov-grid"></div>
+</div>
+
+<!-- Speaker Notes Drawer -->
+<aside id="notes-drawer" class="no-deck-keys" hidden>
+  <div class="ov-head" style="margin:0;">
+    <h2 id="nd-title" style="font-size:22px;">讲者备注</h2>
+    <button id="nd-close" type="button" class="btn" style="padding:6px 14px;font-size:15px;">关闭 [Esc]</button>
+  </div>
+  <div class="nd-meta"><span id="nd-duration"></span></div>
+  <div class="nd-body">
+    <div class="nd-sec"><h4>核心结论</h4><p id="nd-core"></p></div>
+    <div class="nd-sec"><h4>口播参考</h4><p id="nd-script"></p></div>
+    <div class="nd-sec"><h4>点击 / 交互时机</h4><p id="nd-cues"></p></div>
+    <div class="nd-sec"><h4>转场</h4><p id="nd-transition"></p></div>
+  </div>
+</aside>
+
+<!-- Technical Appendix Modal -->
+<div id="appendix-overlay" class="overlay no-deck-keys" hidden>
+  <div class="ov-head">
+    <h2>技术附录（可跳过 · 随时查阅）</h2>
+    <button id="appx-close" type="button" class="btn">关闭 [Esc]</button>
+  </div>
+  <div id="appendix-tabs" class="appx-tabs"></div>
+  <div id="appendix-content" class="appx-content"></div>
+</div>
+
+<!-- Classic scripts only (100% file:// compatible, zero modules/fetch/CDN) -->
+<script src="scripts/data-replay.js"></script>
+<script src="scripts/data-notes.js"></script>
+<script src="scripts/data-appendix.js"></script>
+<script src="scripts/visuals.js"></script>
+<script src="scripts/deck.js"></script>
+</body>
+</html>
