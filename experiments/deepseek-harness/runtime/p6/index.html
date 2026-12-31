@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>BrickLab · Harness 观察台</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <path fill="#6196ff" d="M20 3 38 12 20 21 2 12Z" />
+          <path fill="#2b67ed" d="M2 14 19 23V38L2 29Z" />
+          <path fill="#1746b6" d="M38 14 21 23V38L38 29Z" />
+          <path fill="#fff" d="m20 8 8 4-8 4-8-4z" /></svg
+        >BrickLab
+      </div>
+      <span class="product">Harness 观察台</span>
+      <div class="spacer"></div>
+      <span id="connection">正在连接</span
+      ><button
+        id="help"
+        title="如何使用"
+        aria-label="如何使用"
+        data-icon="help"
+      ></button>
+    </header>
+    <main>
+      <div class="demo">
+        <span id="prompt"></span><button id="copy">复制需求</button>
+        <div class="spacer"></div>
+        <button
+          id="policy"
+          role="switch"
+          aria-checked="false"
+          disabled
+          title="仅影响之后发起的同句演示，不改变当前任务和回放"
+        >
+          下次演示 · 强制验收 <i></i><b id="policyState">连接中</b>
+        </button>
+      </div>
+      <div class="top">
+        <div>
+          <h1>别墅凉棚立柱修复</h1>
+          <div class="sub">
+            <span id="host"></span><span id="date"></span
+            ><span id="mode"></span>
+          </div>
+        </div>
+        <div class="actions">
+          <label class="select"
+            ><i data-icon="history"></i
+            ><select id="history" aria-label="选择运行记录"></select></label
+          ><button id="follow" data-icon="radio">跟随最新</button>
+        </div>
+      </div>
+      <div class="layout">
+        <section class="left">
+          <div class="viewer">
+            <canvas id="world" aria-label="可旋转缩放的别墅模型"></canvas>
+            <div class="views">
+              <button id="wide" class="chosen" data-icon="cube">全景</button
+              ><button id="closeup" data-icon="focus">凉棚特写</button>
+            </div>
+            <div id="anchor" hidden><button id="pin"></button></div>
+            <div class="tools">
+              <button
+                data-icon="plus"
+                id="plus"
+                aria-label="放大"
+                title="放大"
+              ></button
+              ><button
+                data-icon="minus"
+                id="minus"
+                aria-label="缩小"
+                title="缩小"
+              ></button
+              ><button
+                data-icon="reset"
+                id="reset"
+                aria-label="复位视角"
+                title="复位视角"
+              ></button>
+            </div>
+            <span id="pieces"></span>
+            <div id="unavailable" hidden>
+              三维渲染不可用，请检查浏览器 WebGL 支持
+            </div>
+          </div>
+          <div class="metrics">
+            <div>
+              <i data-icon="layers"></i>
+              <div><span>几何检查</span><strong id="geometry">—</strong></div>
+            </div>
+            <div>
+              <i data-icon="shield"></i>
+              <div><span>任务验收</span><strong id="gate">—</strong></div>
+            </div>
+            <div>
+              <i data-icon="repeat"></i>
+              <div><span>自动续跑</span><strong id="retry">—</strong></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="phead">
+            <h2><i data-icon="activity"></i>执行过程</h2>
+            <span id="status"></span>
+          </div>
+          <div class="summary" id="summary"></div>
+          <div id="timeline"></div>
+          <button id="raw" data-icon="code">查看原始事件</button>
+        </section>
+      </div>
+      <section class="player">
+        <button id="play" data-icon="play">回放</button>
+        <div class="stepper">
+          <button
+            id="back"
+            title="上一节点"
+            aria-label="上一节点"
+            data-icon="back"
+          ></button
+          ><button
+            id="next"
+            title="下一节点"
+            aria-label="下一节点"
+            data-icon="next"
+          ></button>
+        </div>
+        <span id="where"></span
+        ><input
+          type="range"
+          min="0"
+          max="1000"
+          value="1000"
+          id="seek"
+          aria-label="回放进度"
+        /><span id="time"></span>
+        <select id="speed" aria-label="回放速度">
+          <option value="0.1">0.1×</option>
+          <option value="0.25" selected>0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1">1×</option>
+          <option value="2">2×</option>
+        </select>
+      </section>
+    </main>
+    <dialog>
+      <div class="phead">
+        <h2 id="title"></h2>
+        <button id="dismiss" aria-label="关闭" data-icon="x"></button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

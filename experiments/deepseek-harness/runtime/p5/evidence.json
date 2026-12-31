@@ -1,0 +1,456 @@
+[
+  {
+    "host": "cli",
+    "events": [
+      {
+        "time": "2026-12-24T07:08:27.452Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "observe",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 1536,
+          "edits": 2,
+          "steers": 1
+        }
+      },
+      {
+        "time": "2026-12-24T07:08:27.477Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:28.315Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-24T07:08:28.322Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "geometry": true,
+        "issues": 8
+      },
+      {
+        "time": "2026-12-24T07:08:28.322Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": false
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 11,
+        "rotation": 0
+      }
+    ],
+    "sha256": "1a049eec8aed590d6ae6a2a57b990701e218b8029c90df9ba7338b0e523d6169"
+  },
+  {
+    "host": "cli",
+    "events": [
+      {
+        "time": "2026-12-24T07:08:15.425Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "repair",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 1536,
+          "edits": 2,
+          "steers": 1
+        }
+      },
+      {
+        "time": "2026-12-24T07:08:15.734Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:17.581Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-24T07:08:17.588Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "geometry": true,
+        "issues": 8
+      },
+      {
+        "time": "2026-12-24T07:08:17.589Z",
+        "event": "steer",
+        "turn": 1,
+        "attempt": 1
+      },
+      {
+        "time": "2026-12-24T07:08:17.670Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:18.582Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2
+      },
+      {
+        "time": "2026-12-24T07:08:18.585Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-24T07:08:18.688Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0
+      },
+      {
+        "time": "2026-12-24T07:08:18.741Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:19.294Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3
+      },
+      {
+        "time": "2026-12-24T07:08:19.302Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-24T07:08:19.303Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": true
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_11",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_12",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_13",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_14",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "5f0e282c5fa4a426a893238ae4bfd3e0c4ad27846f2a943e29a93aa4d56df40d"
+  },
+  {
+    "host": "desktop",
+    "events": [
+      {
+        "time": "2026-12-25T02:30:03.457Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "observe",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 1536,
+          "edits": 2,
+          "steers": 1
+        }
+      },
+      {
+        "time": "2026-12-25T02:30:03.620Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:30:05.784Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-25T02:30:05.824Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "geometry": true,
+        "issues": 8
+      },
+      {
+        "time": "2026-12-25T02:30:05.825Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": false
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 11,
+        "rotation": 0
+      }
+    ],
+    "sha256": "1a049eec8aed590d6ae6a2a57b990701e218b8029c90df9ba7338b0e523d6169"
+  },
+  {
+    "host": "desktop",
+    "events": [
+      {
+        "time": "2026-12-24T07:08:34.850Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "repair",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 1536,
+          "edits": 2,
+          "steers": 1
+        }
+      },
+      {
+        "time": "2026-12-24T07:08:34.857Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:35.585Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-24T07:08:35.592Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "geometry": true,
+        "issues": 8
+      },
+      {
+        "time": "2026-12-24T07:08:35.593Z",
+        "event": "steer",
+        "turn": 1,
+        "attempt": 1
+      },
+      {
+        "time": "2026-12-24T07:08:35.619Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:36.813Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2
+      },
+      {
+        "time": "2026-12-24T07:08:36.814Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-24T07:08:36.914Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0
+      },
+      {
+        "time": "2026-12-24T07:08:36.989Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-24T07:08:37.668Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3
+      },
+      {
+        "time": "2026-12-24T07:08:37.673Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-24T07:08:38.100Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": true
+      }
+    ],
+    "post": [
+      {
+        "id": "post_fix_1",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "post_fix_2",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "post_fix_3",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "post_fix_4",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "2445e9a5f50ba71f346f086a1429623a45d9003dc46b544ae32faf9255672524"
+  }
+]

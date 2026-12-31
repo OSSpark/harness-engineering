@@ -1,0 +1,178 @@
+{
+  "desktop": {
+    "operations": [
+      {
+        "seq": 1,
+        "time": "2026-12-24T06:59:58.191Z",
+        "op": "inspect",
+        "ok": true,
+        "detail": "1118 bricks"
+      },
+      {
+        "seq": 2,
+        "time": "2026-12-24T07:00:02.854Z",
+        "op": "batch",
+        "ok": false,
+        "detail": "{\"id\":\"arbor_post\",\"at\":[24,8,12],\"code\":\"DUPLICATE\",\"reason\":\"ID 已存在，请更换\"}"
+      },
+      {
+        "seq": 3,
+        "time": "2026-12-24T07:00:05.515Z",
+        "op": "batch",
+        "ok": true,
+        "detail": "4 edits"
+      },
+      {
+        "seq": 4,
+        "time": "2026-12-24T07:00:08.688Z",
+        "op": "validate",
+        "ok": true,
+        "detail": "1122 bricks"
+      }
+    ],
+    "added": [
+      {
+        "id": "arbor_1880",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1881",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1882",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1883",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "report": {
+      "target": "desktop",
+      "actions": [
+        "inspect",
+        "batch",
+        "batch",
+        "validate"
+      ],
+      "task": "villa-pergola",
+      "version": 1,
+      "ok": true,
+      "count": 1122,
+      "geometry": {
+        "ok": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "issueCount": 0,
+      "issues": []
+    },
+    "sceneSHA256": "3a5b18bd8f95f1cd1b1d12fc40ad47bb911106b4ec200051c8b14c5620d4c6d4",
+    "pngSHA256": "d8eb6d367d8a18cf61a04f654bc2c52e74e06b1a381417f2f965ab96b7cad5d8"
+  },
+  "cli": {
+    "operations": [
+      {
+        "seq": 1,
+        "time": "2026-12-24T07:00:42.678Z",
+        "op": "inspect",
+        "ok": true,
+        "detail": "1118 bricks"
+      },
+      {
+        "seq": 2,
+        "time": "2026-12-24T07:00:46.237Z",
+        "op": "batch",
+        "ok": true,
+        "detail": "4 edits"
+      },
+      {
+        "seq": 3,
+        "time": "2026-12-24T07:00:47.046Z",
+        "op": "validate",
+        "ok": true,
+        "detail": "1122 bricks"
+      }
+    ],
+    "added": [
+      {
+        "id": "arbor_1880",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1881",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1882",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1883",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "report": {
+      "target": "cli",
+      "actions": [
+        "inspect",
+        "batch",
+        "validate"
+      ],
+      "task": "villa-pergola",
+      "version": 1,
+      "ok": true,
+      "count": 1122,
+      "geometry": {
+        "ok": true,
+        "errorCount": 0,
+        "errors": []
+      },
+      "issueCount": 0,
+      "issues": []
+    },
+    "sceneSHA256": "3a5b18bd8f95f1cd1b1d12fc40ad47bb911106b4ec200051c8b14c5620d4c6d4",
+    "pngSHA256": "d8eb6d367d8a18cf61a04f654bc2c52e74e06b1a381417f2f965ab96b7cad5d8"
+  }
+}

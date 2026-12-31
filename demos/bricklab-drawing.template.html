@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BrickLab · 谁发现了偏差？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#132f40;font:16px/1.55 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:3vh 4vw}header,nav,footer,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.bar{justify-content:space-between}strong{font-size:18px}small,.meta{color:#506676;font-size:14px}strong span{color:#027663}h1{font-size:clamp(26px,3vw,40px);margin:16px 0}button{background:#fff;color:inherit;border:1px solid #cedbe1;border-radius:10px;padding:9px 15px;cursor:pointer;font:inherit}button:hover{border-color:#037c6c}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],#play{background:#11374a;color:white}#note{margin:12px 0 18px}section{display:grid;grid-template-columns:1.42fr 1fr;gap:18px}article,aside{border-radius:18px;background:#fff;padding:18px;min-width:0}img{width:100%;display:block;object-fit:contain;max-height:43vh;border-radius:12px}h2{font-size:23px;margin:14px 0 4px}p{margin:0;min-height:3.1em}.warn{color:#ae4b0c}.ok{color:#00775f}#steps{max-height:54vh;overflow:auto;display:grid;gap:4px;margin-top:10px}#steps button{display:flex;align-items:center;justify-content:space-between;border:1px solid transparent;text-align:left;padding:7px 10px}#steps .here{border-color:#0b776d;background:#edf9f6;font-weight:650}#steps .future{color:#697e8d;background:#f7f9fb}time{font:13px monospace}footer{margin:16px 0}input{flex:1;accent-color:#057f72;min-width:80px}#pos{min-width:60px;text-align:right}@media(max-width:780px){section{grid-template-columns:1fr}#steps{max-height:260px}main{padding:14px}button{font-size:14px;padding:7px}img{max-height:30vh}}
+</style>
+<main>
+<header><strong>BrickLab <span> / Harness Lab</span></strong><small>官方 CLI · deepseek-flash　｜　实测事件离线回放</small></header>
+<h1 id="prompt"></h1>
+<nav><button>公开图纸 · 模型自检</button><button>旧实验 · 仅观察</button><button>旧实验 · 强制验收</button></nav>
+<div id="note"></div>
+<section><article><div class="bar"><strong id="scene"></strong><small>图纸 v2　目标 Z=11</small></div>
+<img alt="凉棚立柱状态参考图" id="picture"><h2 id="headline"></h2><p id="detail"></p></article>
+<aside><div class="bar"><strong>关键事件</strong><small id="duration"></small></div><div id="steps"></div></aside></section>
+<div id="compare" hidden style="background:#fff4d8;border-radius:14px;margin-top:14px;padding:14px">
+<strong>推演 · 假如模型在这一步停止</strong>　<small>使用真实错柱快照，以下分支未实际执行。</small>
+<nav style="margin:8px 0"><button id="off">关闭强制验收</button><button id="on">开启强制验收</button></nav>
+<div id="outcome"></div></div>
+<footer><button id="play">播放</button><button id="what">推演停止</button><button id="prev">上一步</button><button id="next">下一步</button><input id="seek" aria-label="回放进度" type="range" min="0" value="0"><span id="pos"></span></footer>
+<small>按 ← → 逐步讲解。时间为实测偏移，播放按节点等间隔推进。画面用同机位样本图示意实测位置，旧实验按停止检查记录还原批次位置。</small>
+</main>
+<script>
+const {frames,runs,prompt:question}=/*RECORDS*/;
+const $=id=>document.getElementById(id);
+let index=0,run,timer;
+$('prompt').textContent='“'+question+'”';
+function pause(){clearInterval(timer);timer=null;$('play').textContent='播放'}
+$('off').onclick=()=>branch(false);$('on').onclick=()=>branch(true);
+function branch(on){
+ $('off').setAttribute('aria-pressed',String(!on));$('on').setAttribute('aria-pressed',String(on));
+ $('outcome').textContent=on?'系统验收失败 → 拦截停止 → 把同一份差异送回模型。能否修好要看后续执行。':'系统验收失败 → 允许回合结束 → 业务交付未通过。';
+}
+$('what').onclick=()=>{pause();show(run.findIndex(e=>e.state==='fixed'));$('compare').hidden=false;branch(false)};
+function show(i){
+ $('compare').hidden=true;
+ index=Math.max(0,Math.min(run.length-1,i));
+ const e=run[index];
+ $('picture').src=frames[e.state];$('scene').textContent=({missing:'缺少立柱',fixed:'齐平安装 · Z=12',shifted:'内退一格 · Z=11'})[e.state];
+ $('headline').textContent=e.title;$('headline').className=e.tone;$('detail').textContent=e.detail;
+ $('seek').value=index;$('pos').textContent=(index+1)+' / '+run.length;
+ $('prev').disabled=!index;$('next').disabled=index===run.length-1;
+ if($('next').disabled)pause();
+ Array.from($('steps').children).forEach((b,j)=>b.className=j===index?'here':j>index?'future':run[j].tone);
+ const node=$('steps').children[index];
+ if(node.offsetTop-$('steps').children[0].offsetTop<$('steps').scrollTop||node.offsetTop-$('steps').children[0].offsetTop+node.offsetHeight>$('steps').scrollTop+$('steps').clientHeight)$('steps').scrollTop=node.offsetTop-$('steps').children[0].offsetTop-90;
+}
+function choose(n){
+ pause();run=runs[n];$("what").hidden=n!==0;$('steps').replaceChildren();$('seek').max=run.length-1;
+ document.querySelectorAll('main>nav button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+ $('note').textContent=n===0?'新实验第 2 次 · 强制验收开启。模型可查图纸、调用验收工具。留意第一次停止前，它做了什么。':'旧实验第 '+n+' 次 · 首次停止前模型无法查图或调用图纸验收。此组用于展示系统反馈机制。';
+ $('duration').textContent='实测 '+run.at(-1).time+' 秒';
+ run.forEach((e,j)=>{const b=document.createElement('button'),t=document.createElement('time');b.textContent=e.title;t.textContent='+'+e.time+'s';b.append(t);b.onclick=()=>{pause();show(j)};$('steps').append(b)});
+ show(0)
+}
+document.querySelectorAll('main>nav button').forEach((b,i)=>b.onclick=()=>choose(i));
+$('play').onclick=()=>{if(timer)return pause();if(index===run.length-1)show(0);$('play').textContent='暂停';timer=setInterval(()=>show(index+1),1950)};
+$('seek').oninput=e=>{pause();show(+e.target.value)};
+$('prev').onclick=()=>{pause();show(index-1)};$('next').onclick=()=>{pause();show(index+1)};
+document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()};
+choose(0)
+</script></html>

@@ -1,0 +1,1047 @@
+[
+  {
+    "host": "desktop",
+    "events": [
+      {
+        "time": "2026-12-25T02:47:59.135Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "observe",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 1536,
+          "edits": 2,
+          "steers": 1
+        },
+        "natural": true
+      },
+      {
+        "time": "2026-12-25T02:47:59.183Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:48:01.736Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-25T02:48:01.736Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T02:48:01.761Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T02:48:01.812Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:48:08.800Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2
+      },
+      {
+        "time": "2026-12-25T02:48:08.802Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T02:48:08.846Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0
+      },
+      {
+        "time": "2026-12-25T02:48:08.869Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:48:11.034Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3
+      },
+      {
+        "time": "2026-12-25T02:48:11.034Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T02:48:11.053Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T02:48:11.099Z",
+        "event": "request",
+        "turn": 1,
+        "step": 4,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:48:14.071Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 4
+      },
+      {
+        "time": "2026-12-25T02:48:14.078Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-25T02:48:14.079Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": true
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "22e2fc1049db8e07c584af6ba453c3d46e2b2e5fe9314ad93d205c45ea23fbfa"
+  },
+  {
+    "host": "desktop",
+    "events": [
+      {
+        "time": "2026-12-25T02:52:17.182Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "repair",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 1536,
+          "edits": 2,
+          "steers": 1
+        },
+        "natural": true
+      },
+      {
+        "time": "2026-12-25T02:52:17.190Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:52:18.365Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-25T02:52:18.365Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T02:52:18.394Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T02:52:18.431Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:52:25.559Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2
+      },
+      {
+        "time": "2026-12-25T02:52:25.564Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "geometry": true,
+        "issues": 8
+      },
+      {
+        "time": "2026-12-25T02:52:25.570Z",
+        "event": "steer",
+        "turn": 1,
+        "attempt": 1
+      },
+      {
+        "time": "2026-12-25T02:52:25.793Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 1536
+      },
+      {
+        "time": "2026-12-25T02:52:32.494Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3
+      },
+      {
+        "time": "2026-12-25T02:52:32.495Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T02:52:32.531Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0
+      },
+      {
+        "time": "2026-12-25T02:52:32.536Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-25T02:52:32.538Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "max-tokens",
+        "accepted": false
+      }
+    ],
+    "post": [
+      {
+        "id": "arbor_1872",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1873",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1874",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "arbor_1875",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "4ac950bf2fd8d18f6d444c583c0cd03648d3ab843241a85a844458672eeaff9d"
+  },
+  {
+    "host": "desktop",
+    "events": [
+      {
+        "time": "2026-12-25T02:56:41.433Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "repair",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 4096,
+          "edits": 2,
+          "steers": 1
+        },
+        "natural": true
+      },
+      {
+        "time": "2026-12-25T02:56:41.444Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 4096
+      },
+      {
+        "time": "2026-12-25T02:56:42.966Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1
+      },
+      {
+        "time": "2026-12-25T02:56:42.966Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T02:56:43.333Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T02:56:43.449Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 4096
+      },
+      {
+        "time": "2026-12-25T02:57:01.564Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2
+      },
+      {
+        "time": "2026-12-25T02:57:01.570Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "geometry": true,
+        "issues": 8
+      },
+      {
+        "time": "2026-12-25T02:57:01.570Z",
+        "event": "steer",
+        "turn": 1,
+        "attempt": 1
+      },
+      {
+        "time": "2026-12-25T02:57:01.634Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 4096
+      },
+      {
+        "time": "2026-12-25T02:57:04.732Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3
+      },
+      {
+        "time": "2026-12-25T02:57:04.732Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T02:57:04.767Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0
+      },
+      {
+        "time": "2026-12-25T02:57:04.773Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-25T02:57:04.774Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "max-tokens",
+        "accepted": false
+      }
+    ],
+    "post": [
+      {
+        "id": "post_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "post_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "post_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "post_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "ebdf5606eb502c2f8e04a5269322e9d817e8ea35fe6a35dd7103e076d86565d0"
+  },
+  {
+    "host": "cli",
+    "events": [
+      {
+        "time": "2026-12-25T05:17:52.876Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "observe",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 8192,
+          "edits": 2,
+          "steers": 1,
+          "totalOutput": 20480
+        },
+        "natural": true
+      },
+      {
+        "time": "2026-12-25T05:17:53.129Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:17:58.232Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1,
+        "outputTokens": 24
+      },
+      {
+        "time": "2026-12-25T05:17:58.234Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T05:17:58.318Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T05:17:58.371Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:03.391Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2,
+        "outputTokens": 1086
+      },
+      {
+        "time": "2026-12-25T05:18:03.392Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T05:18:03.722Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "errors": 4
+      },
+      {
+        "time": "2026-12-25T05:18:03.838Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:04.621Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3,
+        "outputTokens": 104
+      },
+      {
+        "time": "2026-12-25T05:18:04.622Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T05:18:04.663Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": false,
+        "count": 1122,
+        "errors": 1
+      },
+      {
+        "time": "2026-12-25T05:18:04.697Z",
+        "event": "request",
+        "turn": 1,
+        "step": 4,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:05.725Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 4,
+        "outputTokens": 68
+      },
+      {
+        "time": "2026-12-25T05:18:05.726Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T05:18:06.113Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T05:18:06.168Z",
+        "event": "request",
+        "turn": 1,
+        "step": 5,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:07.838Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 5,
+        "outputTokens": 267
+      },
+      {
+        "time": "2026-12-25T05:18:07.839Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T05:18:07.909Z",
+        "event": "cancel",
+        "turn": 1,
+        "why": "request-limit"
+      },
+      {
+        "time": "2026-12-25T05:18:07.910Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "aborted",
+        "accepted": false
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 11,
+        "rotation": 0
+      },
+      {
+        "id": "repair_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 11,
+        "rotation": 0
+      }
+    ],
+    "sha256": "1a049eec8aed590d6ae6a2a57b990701e218b8029c90df9ba7338b0e523d6169"
+  },
+  {
+    "host": "cli",
+    "events": [
+      {
+        "time": "2026-12-25T05:18:46.965Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "observe",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 8192,
+          "edits": 2,
+          "steers": 1,
+          "totalOutput": 20480
+        },
+        "natural": true
+      },
+      {
+        "time": "2026-12-25T05:18:46.992Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:48.244Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1,
+        "outputTokens": 81
+      },
+      {
+        "time": "2026-12-25T05:18:48.246Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T05:18:48.429Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T05:18:48.462Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:58.588Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2,
+        "outputTokens": 2354
+      },
+      {
+        "time": "2026-12-25T05:18:58.590Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T05:18:58.635Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0,
+        "codes": []
+      },
+      {
+        "time": "2026-12-25T05:18:58.665Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:18:59.150Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3,
+        "outputTokens": 27
+      },
+      {
+        "time": "2026-12-25T05:18:59.151Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T05:18:59.161Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T05:18:59.187Z",
+        "event": "request",
+        "turn": 1,
+        "step": 4,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:19:00.216Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 4,
+        "outputTokens": 161
+      },
+      {
+        "time": "2026-12-25T05:19:00.277Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-25T05:19:00.278Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": true
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "22e2fc1049db8e07c584af6ba453c3d46e2b2e5fe9314ad93d205c45ea23fbfa"
+  },
+  {
+    "host": "cli",
+    "events": [
+      {
+        "time": "2026-12-25T05:19:20.606Z",
+        "event": "start",
+        "turn": 1,
+        "mode": "repair",
+        "limits": {
+          "requests": 5,
+          "seconds": 90,
+          "tokensPerRequest": 8192,
+          "edits": 2,
+          "steers": 1,
+          "totalOutput": 20480
+        },
+        "natural": true
+      },
+      {
+        "time": "2026-12-25T05:19:20.635Z",
+        "event": "request",
+        "turn": 1,
+        "step": 1,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:19:21.324Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 1,
+        "outputTokens": 43
+      },
+      {
+        "time": "2026-12-25T05:19:21.326Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T05:19:21.336Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T05:19:21.366Z",
+        "event": "request",
+        "turn": 1,
+        "step": 2,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:19:33.342Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 2,
+        "outputTokens": 2662
+      },
+      {
+        "time": "2026-12-25T05:19:33.343Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_batch"
+      },
+      {
+        "time": "2026-12-25T05:19:33.379Z",
+        "event": "batch",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "errors": 0,
+        "codes": []
+      },
+      {
+        "time": "2026-12-25T05:19:33.418Z",
+        "event": "request",
+        "turn": 1,
+        "step": 3,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:19:34.398Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 3,
+        "outputTokens": 29
+      },
+      {
+        "time": "2026-12-25T05:19:34.399Z",
+        "event": "tool",
+        "turn": 1,
+        "name": "p5_inspect"
+      },
+      {
+        "time": "2026-12-25T05:19:34.491Z",
+        "event": "inspect",
+        "turn": 1,
+        "geometry": true,
+        "count": 1122,
+        "parts": 20
+      },
+      {
+        "time": "2026-12-25T05:19:34.528Z",
+        "event": "request",
+        "turn": 1,
+        "step": 4,
+        "maxTokens": 8192,
+        "model": "deepseek-flash"
+      },
+      {
+        "time": "2026-12-25T05:19:37.018Z",
+        "event": "assistant",
+        "turn": 1,
+        "step": 4,
+        "outputTokens": 384
+      },
+      {
+        "time": "2026-12-25T05:19:37.025Z",
+        "event": "stop-check",
+        "turn": 1,
+        "ok": true,
+        "count": 1122,
+        "geometry": true,
+        "issues": 0
+      },
+      {
+        "time": "2026-12-25T05:19:37.026Z",
+        "event": "end",
+        "turn": 1,
+        "reason": "completed",
+        "accepted": true
+      }
+    ],
+    "post": [
+      {
+        "id": "repair_7",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 7,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_8",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 8,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_9",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 9,
+        "z": 12,
+        "rotation": 0
+      },
+      {
+        "id": "repair_10",
+        "type": "1x1",
+        "color": "tan",
+        "x": 24,
+        "y": 10,
+        "z": 12,
+        "rotation": 0
+      }
+    ],
+    "sha256": "22e2fc1049db8e07c584af6ba453c3d46e2b2e5fe9314ad93d205c45ea23fbfa"
+  }
+]
