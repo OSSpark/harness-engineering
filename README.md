@@ -2,7 +2,9 @@
 
 私人研究仓库，服务于组内分享《模型之外：Beyond the Model —— 从一块积木开始，探索 Harness Engineering》。
 
-从一个可观察的任务出发，研究工具粒度、环境反馈和验证机制怎样影响 Agent 的执行。当前可运行的是 [BrickLab](experiments/bricklab/README.md)。[DeepSeek Harness](experiments/deepseek-harness/) 已完成固定版本源码调研，尚未接入或进行框架运行对比。
+从一个可观察的任务出发，研究工具粒度、环境反馈和验证机制怎样影响 Agent 的执行。[BrickLab](experiments/bricklab/README.md) 提供 CLI、Web 和 Codex Studio。[DeepSeek Harness 实验](experiments/deepseek-harness/) 在独立副本中验证了官方客户端插件、停止验收和自动续跑。
+
+**技术长文**　[模型之外：从 BrickLab 理解 Harness Engineering](research/harness-engineering.md) · [离线阅读版](research/harness-engineering.html)
 
 ## 启动演示
 
@@ -33,7 +35,7 @@ pnpm brick render .bricklab/demo.png
 
 [研究结论与分阶段验收计划](research/README.md) · [隔离 PoC](experiments/codex-integration/README.md) · [真实城堡截图](research/evidence/castle.png)
 
-[第一阶段讲稿 · Extend](presentation/01-extend.md) · [E1 现代别墅演示讨论稿](demos/extend-goals.md) · [城堡备用回放](demos/bricklab-e1.md) · [任务验收和试次归档](experiments/bricklab/README.md)
+[第一阶段讲稿 · Extend](presentation/01-extend.md) · [第二阶段讲稿 · Embed](presentation/02-embed.md) · [E1 现代别墅演示讨论稿](demos/extend-goals.md) · [城堡备用回放](demos/bricklab-e1.md) · [任务验收和试次归档](experiments/bricklab/README.md)
 
 ## 演示版本定位
 

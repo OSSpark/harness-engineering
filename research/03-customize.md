@@ -1,6 +1,10 @@
 # Customize · 怎样让业务决定任务成功
 
-**结论**　[官方仓库和源码定位](../references/deepseek.md)支持优先尝试 Cordis 插件，不必先改写循环。源码有继续执行的切入点，BrickLab 的验收器、执行预算和最终成功状态仍要自己提供。当前 Node 22 低于该快照要求，未运行 dsh、官方 mock 测试或真实模型。本页区分源码和拟议接入。
+**2026-12-24 · P1 已运行**　使用独立 Node 24.22.3、官方生产 AgentLoop 和 MockAdapter 完成[插件实验](../experiments/deepseek-harness/README.md)。83 项官方循环测试与 7 项自定义测试通过。一次输入可在同一回合内触发两次请求，第二次请求确实包含插件反馈。两次续跑仍缺少工具执行记录时，框架给出 completed，实验判定拒绝交付。截断后即使补齐记录，结束原因仍是 max-tokens。以下框架能力表来自源码，后文积木验收和产品接入仍为方案。
+
+**2026-12-24 · P2 已运行**　[独立凉棚验收器与实拍](../experiments/deepseek-harness/p2/README.md)采用讲稿的 1,122 件别墅。三个错位落点都能消除悬空，全部未通过恢复原貌的任务规则。用返回的错误详情在测试中构造修正批次，复验通过。下图早期设想中的门架案例改用别墅凉棚。P1 与 P2 尚未串联。
+
+**2026-12-24 · P3 已运行**　[五个积木工具](../experiments/deepseek-harness/p3/README.md)已通过 Cordis 注册，使用官方适配器和本机 Messages 测试端点验证实际工具分派、失败回传、批量回滚和图片附件。修复与非法调用两组回合均正常结束，P2 只接受前者。响应为固定脚本，真实模型、P4 停止前验收和 Studio 接入待验证。
 
 ## 源码与官方说明
 
@@ -17,7 +21,7 @@
 
 ## 最重要的停止条件
 
-[agent.ts 378–384](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/core/agent-loop/src/agent.ts#L378-L384) 在有结束结果且 nextStep 为空时串行派发 agent/turn-stopping，检查取消信号，再读一次 nextStep。监听器返回值本身不决定是否成功。[loop.spec.ts](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/core/agent-loop/tests/loop.spec.ts#L1251-L1273) 的 MockAdapter 示例由监听器调用 subject.steer 注入消息，断言三步三请求。这里只阅读了测试。
+[agent.ts 378–384](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/core/agent-loop/src/agent.ts#L378-L384) 在有结束结果且 nextStep 为空时串行派发 agent/turn-stopping，检查取消信号，再读一次 nextStep。监听器返回值本身不决定是否成功。[loop.spec.ts](https://github.com/deepseek-ai/deepseek-harness/blob/9e7a0955611d0ce6ad198b8b750cbb90ee1d120b/packages/core/agent-loop/tests/loop.spec.ts#L1251-L1273) 的 MockAdapter 示例由监听器调用 subject.steer 注入消息，断言三步三请求。该上游用例在 P1 中已执行通过。
 
 **拟议架构**　复用 Studio。把门架判定从测试整理为共享任务规则，插件仅在对应会话启用。异常和取消路径可能直接离开循环，应用层必须独立核实终态。
 
@@ -38,7 +42,7 @@ flowchart TD
 
 **工作流设想**　需求分析只读目标和原始快照。方案设计读取尺寸与约束。库存检查用 catalog 验证种类，数量限制需另建清单。执行允许 batch，验收只读冻结版本，修复仅允许相关区域且保留原件，交付只开放 render、export。每次切换记录理由、工具范围和剩余预算。第一版只做执行、验收、修复三步，验证价值再细分。
 
-**预算设想**　单任务演示初值最多两次修复、120 秒、8 次模型请求及 20 次领域调用，所有重试计入。每次请求前按获准费率和最大输入输出预留成本，设置独立的项目金额上限，额度模式使用可执行的硬配额。缺少价格、配额或上限控制时禁用无人值守续跑。超时立即撤销写权限，停止新请求并中断运行时。验证不可用、预算耗尽、连续两次场景与错误无变化均拒收并保留快照。以上策略尚未实现，探针未开启自动修复。
+**预算设想**　单任务演示初值最多两次修复、120 秒、8 次模型请求及 20 次领域调用，所有重试计入。每次请求前按获准费率和最大输入输出预留成本，设置独立的项目金额上限，额度模式使用可执行的硬配额。缺少价格、配额或上限控制时禁用无人值守续跑。超时立即撤销写权限，停止新请求并中断运行时。验证不可用、预算耗尽、连续两次场景与错误无变化均拒收并保留快照。P1 仅对脚本化请求限制次数和运行时间，未开启真实模型自动修复。
 
 ## Codex 能否做到类似的事
 
