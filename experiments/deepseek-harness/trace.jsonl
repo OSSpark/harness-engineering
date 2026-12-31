@@ -1,0 +1,7 @@
+{"id":"unmounted","trace":["mounted","unmounted","request"],"end":"completed","accepted":false}
+{"id":"observe","trace":["mounted","request","stop:missing"],"end":"completed","accepted":false}
+{"id":"recover","trace":["mounted","request","stop:missing","steer","request","probe_read","stop:pass"],"end":"completed","accepted":true}
+{"id":"first","trace":["mounted","request","probe_read","stop:pass"],"end":"completed","accepted":true}
+{"id":"exhaust","trace":["mounted","request","stop:missing","steer","request","stop:missing","steer","request","stop:missing"],"end":"completed","accepted":false}
+{"id":"cancel","trace":["mounted","request","stop:missing"],"end":"aborted","accepted":false}
+{"id":"truncated","trace":["mounted","request","stop:missing","steer","request","probe_read","stop:pass"],"end":"max-tokens","accepted":false}

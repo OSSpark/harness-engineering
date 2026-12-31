@@ -1,0 +1,24 @@
+{
+  "name": "bricklab-dsh-p1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "p3": "node run.mjs p3"
+  },
+  "dependencies": {
+    "@standard-schema/spec": "1.1.0",
+    "chokidar": "5.0.0",
+    "eventsource-parser": "3.1.0",
+    "koffi": "3.1.1",
+    "node-addon-require-builtin": "0.1.10",
+    "p-limit": "7.3.3",
+    "semver": "7.8.5",
+    "sharp": "0.35.5",
+    "typescript": "6.0.3",
+    "vite-tsconfig-paths": "6.1.1",
+    "vitest": "4.1.11",
+    "yaml": "2.9.0",
+    "zod": "4.6.6"
+  }
+}
